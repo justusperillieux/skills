@@ -41,6 +41,7 @@ orthogonal reviewer perspectives) so they work standalone and composed with
 | [`networking`](./networking) | Design, configure, audit, or debug cloud, host, and Kubernetes networking — routing, DNS, TLS, load balancing, and policies. |
 | [`ci-pipelines`](./ci-pipelines) | Design, harden, speed up, or audit CI/CD workflows (GitHub Actions, GitLab CI, Buildkite), pinning, caching, and releases. |
 | [`observability`](./observability) | Design, instrument, or audit SLIs/SLOs, structured logs, Prometheus/OTel metrics & traces, cardinality, and alerting. |
+| [`incident-response`](./incident-response) | Run mitigation-first live incident triage, crisp status comms, and blameless postmortems. |
 
 ### Product, Design, Media & Research
 

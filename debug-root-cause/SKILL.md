@@ -4,17 +4,16 @@ description: >-
   Systematic root-cause debugging — reproduce reliably, isolate the minimal
   trigger, rank and falsify competing hypotheses with targeted probes, fix the
   underlying defect, and lock it down with a regression test. Use when
-  investigating bugs, crashes, a specific flaky test, regressions, production
-  incidents, or mysterious failures, especially after an initial fix attempt
-  failed. For multi-model or multi-perspective investigation of hard/heisenbug
-  failures, start with council instead. Do not use for code hygiene reviews
-  (use diff-review), structural refactors without a defect (use
-  refactor-scratch), systemic test-suite redesign, coverage planning, and
-  brittle/slow suite overhauls (use test-strategy), network connectivity, DNS,
-  TLS, routing, or unreachable-service debugging (use networking), non-network
-  Terraform/Kubernetes rollout triage (use infra-design), or open-ended
-  benchmark/metric tuning without a defect (use auto-research). Pair with the
-  matching lang-* overlay when debugging language-specific failures.
+  investigating bugs, crashes, a specific flaky test, regressions, root-causing
+  a defect after an incident is stabilized, or mysterious failures, especially
+  after an initial fix attempt failed (pair with matching lang-* overlays). For
+  multi-agent investigation of hard/heisenbug failures, start with council. Do
+  not use for live outage triage, mitigation, comms, or postmortems
+  (incident-response; hand off here once stabilized), code hygiene
+  (diff-review), non-defect refactors (refactor-scratch), systemic test-suite
+  overhauls (test-strategy), network/DNS/TLS debugging (networking),
+  Terraform/K8s rollout triage (infra-design), or open-ended benchmark tuning
+  without a defect (auto-research).
 ---
 
 # Debug Root Cause

@@ -8,8 +8,9 @@ description: >-
   noisy pages, reviewing Prometheus/OTel/Grafana alert rules or dashboards
   (even when shipped as Helm/CRDs), or closing blind spots in production
   monitoring. For multi-agent / separate-session observability reviews, start
-  with council instead. Not for general backend architecture (backend-design),
-  or non-telemetry Terraform/Kubernetes stack management (infra-design).
+  with council instead. Not for live outage mitigation or postmortems
+  (incident-response), general backend architecture (backend-design), or
+  non-telemetry Terraform/Kubernetes stack management (infra-design).
 ---
 
 # Observability
