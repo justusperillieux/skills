@@ -9,7 +9,7 @@ comparability.
 - **Target:** `<what is under review — repo/package/screens/doc/spec>`
 - **Audience / users:** `<who uses this and what failure costs>`
 - **House conventions:** `<project constraints that override generic taste>`
-- **Mode:** `critique` | `hill-climb` (`fix` | `review-only`)
+- **Mode:** `critique` | `hill-climb` (`fix` | `review-only`; `distinct-lenses` | `shared-rubric`)
 
 ## Scope & Stopping Parameters
 
@@ -40,7 +40,7 @@ Score **both** the target and every frozen reference on the same 1–10 scale:
 
 You are **read-only** — do not modify files. Return **only**:
 
-1. **Perspective:** `<your assigned lens, if any>`
+1. **Perspective:** `<your assigned lens, or "shared-rubric">`
 2. **Scores *(hill-climb only)*:** table with Target + each Reference per rubric
    dimension and Overall. Never fabricate or omit a required score.
 3. **Findings (ranked by impact):** for each finding include:
