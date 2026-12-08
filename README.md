@@ -40,6 +40,7 @@ orthogonal reviewer perspectives) so they work standalone and composed with
 | [`infra-design`](./infra-design) | Design, edit, or audit Terraform/OpenTofu stacks and Kubernetes/fleet IaC with plan-first safety. |
 | [`networking`](./networking) | Design, configure, audit, or debug cloud, host, and Kubernetes networking — routing, DNS, TLS, load balancing, and policies. |
 | [`ci-pipelines`](./ci-pipelines) | Design, harden, speed up, or audit CI/CD workflows (GitHub Actions, GitLab CI, Buildkite), pinning, caching, and releases. |
+| [`observability`](./observability) | Design, instrument, or audit SLIs/SLOs, structured logs, Prometheus/OTel metrics & traces, cardinality, and alerting. |
 
 ### Product, Design, Media & Research
 
