@@ -11,8 +11,10 @@ description: >-
   (use diff-review), structural refactors without a defect (use
   refactor-scratch), systemic test-suite redesign, coverage planning, and
   brittle/slow suite overhauls (use test-strategy), network connectivity, DNS,
-  TLS, routing, or unreachable-service debugging (use networking), or
-  non-network Terraform/Kubernetes rollout triage (use cloud-infra).
+  TLS, routing, or unreachable-service debugging (use networking), non-network
+  Terraform/Kubernetes rollout triage (use infra-design), or open-ended
+  benchmark/metric tuning without a defect (use auto-research). Pair with the
+  matching lang-* overlay when debugging language-specific failures.
 ---
 
 # Debug Root Cause

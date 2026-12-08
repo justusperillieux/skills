@@ -8,10 +8,12 @@ description: >-
   rubric-scored refinement of any artifact (code, UI, UX, docs, RFCs, infra,
   product ideas, skills, or videos). Use when asked for a multi-agent or
   multi-model review, independent second/third opinions from separate sessions,
-  or a scored improvement loop across rounds. Not for single-agent reviews or
+  or a scored improvement loop across rounds (load the matching lang-* skill
+  as a language overlay when reviewing code). Not for single-agent reviews or
   edits (use the matching single-domain skill, e.g. diff-review, ui-design,
   ux-audit, product-discovery, write-docs, or video), sequential feature
-  closeout (use review-loop), or automated metric/benchmark-only tuning loops.
+  closeout (use review-loop), or automated metric/benchmark-only tuning loops
+  (use auto-research).
 ---
 
 # Council
@@ -82,19 +84,24 @@ file/rule partitions (e.g., one seat reading only frontmatter) belong in
 `critique` mode only.
 
 If a reviewer errors, times out, or omits required scores, record `no score` or
-rerun it — never fabricate or interpolate a score. If a model hits quota
-mid-series, swap in another seat and start a separate trend line for it
-(compute round-to-round plateau deltas only across comparable seats present in
-both rounds, requiring a quorum of ≥ 2 comparable seats or ≥ 3 valid scored
-seats to declare a pass).
+retry once — never fabricate or interpolate a score. If a model hits quota
+mid-series, swap in another seat and start a separate trend line for it.
+Separate quorums apply: declaring a `hill-climb` **pass** requires **≥ 3 valid
+scored seats**; computing a **plateau delta** requires **≥ 2 comparable seats**
+present in both consecutive rounds. If retries still leave fewer than 3 valid
+seats, stop and report an **incomplete panel** rather than claiming a pass.
 
 ## Workflow
 
 ### 0. Configure the run
 
 - Load the active domain skill's `Council pack` (invoke by skill name if
-  installed standalone). If no domain skill exists, draft a concise inline
-  brief (artifact, 3–6 rubric criteria, and 3 orthogonal perspectives).
+  installed standalone). When reviewing code in a language with an installed
+  `lang-*` overlay, attach its criteria to the primary pack (the primary pack's
+  action mode and gates govern; never run mutating formatters/installs in
+  `review-only` mode). If no domain skill exists (or for a language-only
+  review), draft a concise inline brief (artifact, 3–6 rubric criteria, and 3
+  orthogonal perspectives).
 - Confirm or set defaults before Round 1:
   - **Action mode:** `fix` (default) vs. `review-only` (report verified
     findings without editing; in `hill-climb`, produces a single scored
@@ -185,10 +192,12 @@ temporary council logs unless requested) and log the round.
   verified and presented.
 - `critique` (fix mode): verified findings are fixed and gates pass (run a
   second round only if fixes were architectural/major or the user asked for a
-  re-check).
-- `hill-climb` (fix mode): target clears the stated bar across a valid seat
-  quorum, round cap is reached, or two consecutive comparable rounds stay below
-  the plateau threshold.
+  re-check; if a required gate remains blocked after fixes, stop and report the
+  blocked gate).
+- `hill-climb` (fix mode): target clears the stated bar across ≥ 3 valid scored
+  seats, round cap is reached, ≥ 2 comparable seats plateau across two
+  consecutive rounds, or retries cannot recover a 3-seat panel (stop as
+  incomplete panel).
 
 Report transparently: panel seats (models + lenses), score/gap trend (if
 scored), verified changes applied, rejected claims with reasons, and any open

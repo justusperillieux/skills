@@ -2,18 +2,16 @@
 name: diff-review
 description: >-
   Single-pass hygiene and design audit of a git diff, PR diff, or specified
-  files — naming, stale references, guard/fallback logic, comments, test
-  hygiene, API boundaries, data access bounds, type derivation, and batch
-  failure isolation. Use for a targeted code hygiene/quality audit when
-  structural refactoring and doc updates are not needed. For a full closeout
-  pass on your own finished feature before committing or opening a PR, use
-  review-loop; for multi-model or multi-perspective panels, start with council.
-  Do not use for bug hunting or behavioral debugging (use debug-root-cause),
-  dedicated security/threat-model reviews including security-focused PR reviews
-  (use security-audit), whole-service architecture reviews (use
-  backend-design), test-suite strategy/overhauls (use test-strategy),
-  Terraform/Kubernetes/Helm infrastructure audits (use cloud-infra), or
-  network/firewall/DNS/TLS config reviews (use networking).
+  files — naming, stale refs, guards, comments, test hygiene, API boundaries,
+  query bounds, type derivation, and batch isolation. Use for a targeted
+  hygiene check when refactoring and doc updates aren't needed (load matching
+  lang-* overlays for touched languages). For full closeout on your own change,
+  use review-loop; for multi-agent panels, start with council. Not for bug
+  hunting/debugging (debug-root-cause), security/threat-model PR reviews
+  (security-audit), whole-service design (backend-design), test-suite overhauls
+  (test-strategy), Terraform/K8s state or rollout audits (infra-design; pair
+  with lang-terraform-helm for .tf/Helm template diffs), or network/TLS configs
+  (networking).
 ---
 
 # Diff Review
@@ -157,7 +155,7 @@ Use with [`council`](../council/SKILL.md) for high-stakes PRs or large diffs.
 
 ## Provenance
 
-Adapted from [`dzhng/skills`](https://github.com/dzhng/skills/tree/main/skills/engineering/code-review)
+Adapted from [`dzhng/skills`](https://github.com/dzhng/skills/tree/8e74252/skills/engineering/code-review)
 at `8e74252` (MIT, see [`LICENSE`](LICENSE)) via [`rusenask/skills`](https://github.com/rusenask/skills/tree/b3954ae/diff-review)
 at `b3954ae`. Grouped the 26 rules by theme, kept read-only audit phrasing
 consistent, added an explicit default diff ladder, generalized stack-specific

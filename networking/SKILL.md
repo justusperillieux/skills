@@ -2,19 +2,16 @@
 name: networking
 description: >-
   Design, configure, audit, or debug cloud, host, and Kubernetes networking —
-  VPC/VNet CIDR planning, subnet tiers, routing, NAT/egress, DNS cutovers,
-  TLS/mTLS, L4/L7 load balancing, Kubernetes CNI/Services/Ingress/Gateway API/
-  NetworkPolicies, and firewall/packet-filter rules. Use when designing network
-  topology, writing or reviewing VPC/firewall/routing/DNS/TLS or Kubernetes
-  Service/Ingress/Gateway API/NetworkPolicy configs, or diagnosing timeouts,
-  DNS failures, TLS errors, or unreachable services. For multi-model,
-  multi-perspective, or combined network + security reviews, start with
-  council. Do not use for non-network Terraform/Kubernetes workload, state, or
-  fleet rollout management (use cloud-infra), application-layer security
-  audits, threat modeling, or security-focused PR reviews (use security-audit),
-  pre-implementation RFCs/design docs (use rfc-design), application code
-  hygiene diffs (use diff-review), or non-network application bugs (use
-  debug-root-cause).
+  VPC/VNet CIDRs, subnets, routing, NAT/egress, DNS cutovers, TLS/mTLS, L4/L7
+  load balancing, K8s CNI/Services/Ingress/Gateway API/NetworkPolicies, and
+  firewalls. Use when designing topology, writing or reviewing network/firewall/
+  DNS/TLS/K8s-network configs (pair with lang-terraform-helm for HCL/Helm
+  syntax), or diagnosing timeouts, DNS/TLS errors, or unreachable services. For
+  multi-agent or combined network + security reviews, start with council. Not
+  for non-network Terraform/K8s workload, state, or fleet rollouts
+  (infra-design), app security/threat modeling or security PR reviews
+  (security-audit), pre-code RFCs (rfc-design), code hygiene diffs
+  (diff-review), or non-network app bugs (debug-root-cause).
 ---
 
 # Networking
@@ -67,7 +64,7 @@ routing, filtering, and protocol boundary where traffic fails.
    - `backend keep-alive timeout > proxy/LB idle timeout`
    - `LB drain/deregistration >= max in-flight request drain`
    - `pod terminationGracePeriodSeconds > preStop propagation sleep + max in-flight drain`
-     (see [`cloud-infra`](../cloud-infra/SKILL.md) for pod lifecycle guards).
+     (see [`infra-design`](../infra-design/SKILL.md) for pod lifecycle guards).
 5. **Account for MTU & proxy header trust.** Reduce or clamp MTU across
    encapsulation tunnels (WireGuard, VXLAN, Geneve, IPsec) to prevent PMTU
    blackholes. Preserve client IPs safely (`X-Forwarded-For` trusted hops /
@@ -158,7 +155,7 @@ topologies, firewall/NetworkPolicy sets, or migration cutovers.
      unnecessary transit/mesh layers, undocumented CIDR allocations, and
      topologies an on-call engineer cannot trace under pressure.
 - **Fix handoffs:** edit network IaC/manifests locally via `networking` and
-  [`cloud-infra`](../cloud-infra/SKILL.md) (**never** run live network
+  [`infra-design`](../infra-design/SKILL.md) (**never** run live network
   mutations between council rounds without explicit user approval); hand deep
   threat modeling to [`security-audit`](../security-audit/SKILL.md) and
   pre-commit checks to [`diff-review`](../diff-review/SKILL.md).

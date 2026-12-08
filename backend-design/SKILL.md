@@ -1,19 +1,18 @@
 ---
 name: backend-design
 description: >-
-  Evaluate and improve the long-term engineering design of a backend service,
-  package, or bounded subsystem — architecture, module boundaries, interfaces,
-  simplicity, readability, edge-case & concurrency handling, test value, and
-  operability. Use when auditing a service or package for maintainability or
-  improving a prototype's reliability and architecture for production. For
-  multi-model, multi-perspective, or multi-round rubric-scored backend audits,
-  start with council instead. For single-pass diff hygiene, use diff-review;
-  for vulnerability/threat-model security hardening, use security-audit; for
-  structural execution of known refactors, use refactor-scratch; for client
-  SDK/CLI surfaces, use sdk-cli-design; for test-suite overhauls, use
-  test-strategy; for a pre-code design doc, use rfc-design; for
-  Terraform/Kubernetes infra and rollouts, use cloud-infra; for network
-  topology, TLS, or connectivity, use networking.
+  Evaluate and improve long-term backend engineering design for a service,
+  package, or subsystem — architecture, module boundaries, interfaces,
+  simplicity, readability, edge cases & concurrency, test value, and
+  operability. Use to audit maintainability or improve a prototype's
+  architecture and reliability for production (pair with matching lang-*
+  overlays for language idioms). For multi-agent or scored multi-round backend
+  audits, start with council. Not for single-pass diff hygiene (diff-review),
+  security/threat hardening (security-audit), executing known refactors
+  (refactor-scratch), CLI/SDK surfaces (sdk-cli-design), test-suite overhauls
+  (test-strategy), pre-code RFCs (rfc-design), Terraform/K8s infra
+  (infra-design), networking/TLS (networking), or benchmark tuning
+  (auto-research).
 ---
 
 # Backend Design

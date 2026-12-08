@@ -11,7 +11,7 @@ description: >-
   or combined security + architecture/infra reviews, start with council
   instead. Do not use for general code hygiene audits (use diff-review),
   non-security backend design reviews (use backend-design), non-security
-  Terraform/Kubernetes infra or rollout audits (use cloud-infra), or network
+  Terraform/Kubernetes infra or rollout audits (use infra-design), or network
   topology/routing/connectivity debugging (use networking).
 ---
 
