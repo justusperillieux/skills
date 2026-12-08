@@ -4,10 +4,14 @@
 # Safe to re-run after pulls: adds new skills, removes stale links that point
 # into this repository, and never touches links pointing elsewhere or real dirs.
 #
-#   scripts/install                                # link into ~/.claude/skills
+#   scripts/install                                # auto-detect installed agent dirs
 #   scripts/install --dry-run                      # preview changes
 #   scripts/install ~/.claude/skills ~/.agents/skills
 #   SKILLS_DIR=~/.agents/skills scripts/install
+#
+# Precedence: CLI target args > SKILLS_DIR > CLAUDE_SKILLS_DIR > auto-detected
+# existing agent homes (~/.claude, ~/.codex, ~/.agents, ~/.gemini[/config]) >
+# fallback ~/.claude/skills.
 set -euo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
@@ -16,7 +20,7 @@ targets=()
 parse_opts=1
 
 usage() {
-  sed -n '2,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '2,14p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 for arg in "$@"; do
@@ -36,7 +40,21 @@ for arg in "$@"; do
 done
 
 if [ "${#targets[@]}" -eq 0 ]; then
-  targets=("${SKILLS_DIR:-${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}}")
+  if [ -n "${SKILLS_DIR:-}" ]; then
+    targets=("$SKILLS_DIR")
+  elif [ -n "${CLAUDE_SKILLS_DIR:-}" ]; then
+    targets=("$CLAUDE_SKILLS_DIR")
+  else
+    [ -d "$HOME/.claude" ] && targets+=("$HOME/.claude/skills")
+    [ -d "$HOME/.codex" ] && targets+=("$HOME/.codex/skills")
+    [ -d "$HOME/.agents" ] && targets+=("$HOME/.agents/skills")
+    if [ -d "$HOME/.gemini/config" ] || [ -d "$HOME/.gemini" ]; then
+      targets+=("$HOME/.gemini/config/skills")
+    fi
+    if [ "${#targets[@]}" -eq 0 ]; then
+      targets=("$HOME/.claude/skills")
+    fi
+  fi
 fi
 
 act() {

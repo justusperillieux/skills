@@ -54,6 +54,25 @@ ln -s "/tmp/external-skill" "$dest/external-skill"
 expect 0 "external symlink is left untouched" "$install_script" "$dest"
 expect 0 "external symlink still exists" test -L "$dest/external-skill"
 
+# Auto-detect existing agent homes when invoked without target args.
+fakehome="$work/fakehome"
+mkdir -p "$fakehome/.claude" "$fakehome/.codex" "$fakehome/.gemini/config"
+expect 0 "auto-detect links detected agent homes" env -u SKILLS_DIR -u CLAUDE_SKILLS_DIR HOME="$fakehome" "$install_script"
+expect 0 "auto-detect populated ~/.claude/skills" test -L "$fakehome/.claude/skills/write-skill"
+expect 0 "auto-detect populated ~/.codex/skills" test -L "$fakehome/.codex/skills/write-skill"
+expect 0 "auto-detect populated ~/.gemini/config/skills" test -L "$fakehome/.gemini/config/skills/write-skill"
+expect 1 "auto-detect skipped unconfigured ~/.agents/skills" test -d "$fakehome/.agents/skills"
+
+# Empty HOME falls back cleanly to ~/.claude/skills.
+emptyhome="$work/emptyhome"
+mkdir -p "$emptyhome"
+expect 0 "empty HOME falls back cleanly" env -u SKILLS_DIR -u CLAUDE_SKILLS_DIR HOME="$emptyhome" "$install_script"
+expect 0 "fallback created ~/.claude/skills" test -L "$emptyhome/.claude/skills/write-skill"
+
+# SKILLS_DIR env var overrides auto-detection.
+expect 0 "SKILLS_DIR overrides auto-detect" env -u CLAUDE_SKILLS_DIR HOME="$fakehome" SKILLS_DIR="$work/env-only" "$install_script"
+expect 0 "SKILLS_DIR populated custom dir" test -L "$work/env-only/write-skill"
+
 echo
 echo "$pass passed, $fail failed"
 [ "$fail" -eq 0 ]
