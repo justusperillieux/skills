@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# install — symlink every skill in this repository into one or more local
+# agent skill directories (one symlink per skill: <dest>/<name> -> <repo>/<name>).
+# Safe to re-run after pulls: adds new skills, removes stale links that point
+# into this repository, and never touches links pointing elsewhere or real dirs.
+#
+#   scripts/install                                # link into ~/.claude/skills
+#   scripts/install --dry-run                      # preview changes
+#   scripts/install ~/.claude/skills ~/.agents/skills
+#   SKILLS_DIR=~/.agents/skills scripts/install
+set -euo pipefail
+
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+dry=0
+targets=()
+
+for arg in "$@"; do
+  case "$arg" in
+    --dry-run|-n) dry=1 ;;
+    --help|-h)
+      sed -n '2,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+      exit 0
+      ;;
+    *) targets+=("$arg") ;;
+  esac
+done
+
+if [ "${#targets[@]}" -eq 0 ]; then
+  targets=("${SKILLS_DIR:-${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}}")
+fi
+
+act() {
+  if [ "$dry" = 1 ]; then
+    echo "would: $*"
+  else
+    "$@"
+  fi
+}
+
+install_to() {
+  local dest="$1"
+  echo "==> $dest"
+  act mkdir -p "$dest"
+
+  for skill in "$repo"/*/; do
+    skill="${skill%/}"
+    name="$(basename "$skill")"
+    [ -f "$skill/SKILL.md" ] || continue
+    link="$dest/$name"
+
+    if [ -L "$link" ]; then
+      current="$(readlink "$link")"
+      if [ "$current" = "$skill" ]; then
+        echo "ok      $name"
+        continue
+      fi
+      case "$current" in
+        "$repo"/*)
+          act ln -sfn "$skill" "$link"
+          echo "relink  $name"
+          ;;
+        *)
+          echo "skip    $name: $link links elsewhere ($current)"
+          ;;
+      esac
+    elif [ -e "$link" ]; then
+      echo "skip    $name: $link exists and is not a symlink"
+    else
+      act ln -s "$skill" "$link"
+      echo "link    $name"
+    fi
+  done
+
+  # Remove stale links pointing into this repository for removed skills.
+  for link in "$dest"/*; do
+    [ -L "$link" ] || continue
+    case "$(readlink "$link")" in
+      "$repo"/*)
+        if [ ! -f "$link/SKILL.md" ]; then
+          act rm "$link"
+          echo "remove  $(basename "$link")"
+        fi
+        ;;
+    esac
+  done
+}
+
+for dest in "${targets[@]}"; do
+  install_to "$dest"
+done
