@@ -10,7 +10,8 @@ description: >-
   or security-audit for exploit/exposure analysis), drafting status updates, or
   writing/reviewing a postmortem. For multi-agent postmortem reviews, start
   with council. Not for offline bug debugging outside an active incident
-  (debug-root-cause) or long-term monitoring setup (observability).
+  (debug-root-cause), hypothetical assume-breach or pre-mortem exercises with
+  no live incident (red-team), or long-term monitoring setup (observability).
 ---
 
 # Incident Response & Blameless Postmortems

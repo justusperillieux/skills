@@ -11,7 +11,9 @@ description: >-
   architecture/infra reviews, start with council. Not for code hygiene
   (diff-review), backend design (backend-design), non-security Terraform/K8s
   rollouts (infra-design), CI workflow permissions/pinning/injection hardening
-  alone (ci-pipelines), or network topology/debugging (networking).
+  alone (ci-pipelines), assume-breach attack chains, pre-mortems, or AI
+  prompt-injection/MCP tool-abuse stress tests (red-team), or network
+  topology/debugging (networking).
 ---
 
 # Security Audit

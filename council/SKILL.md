@@ -3,16 +3,17 @@ name: council
 description: >-
   Run an independent panel ("council") of 3+ isolated agent sessions — across
   different model families by default when available, or one model assigned
-  orthogonal perspective lenses — for adversarial/red-team critique,
-  cross-model review, reference-anchored visual rounds, or multi-round
+  orthogonal perspective lenses — for adversarial/red-team critique (seats load
+  red-team as the lens playbook), cross-model review, reference-anchored visual
+  rounds, or multi-round
   rubric-scored refinement of any artifact (code, UI, UX, docs, RFCs, infra,
   product ideas, skills, or videos). Use when asked for a multi-agent or
   multi-model review, independent second/third opinions from separate sessions,
   or a scored improvement loop across rounds (load the matching lang-* skill
   as a language overlay when reviewing code). Not for single-agent reviews or
-  edits (use the matching single-domain skill, e.g. diff-review, ui-design,
-  ux-audit, product-discovery, prioritize-ice, write-docs, or video),
-  sequential feature closeout (use review-loop), or automated metric/benchmark-only tuning loops
+  edits (use the matching single-domain skill, e.g. diff-review, red-team,
+  ui-design, ux-audit, product-discovery, prioritize-ice, write-docs, or
+  video), sequential feature closeout (use review-loop), or automated metric/benchmark-only tuning loops
   (use auto-research).
 ---
 

@@ -14,6 +14,7 @@ orthogonal reviewer perspectives) so they work standalone and composed with
 |-------|--------------|
 | [`write-skill`](./write-skill) | Author, refactor, or audit reusable agent skills. |
 | [`council`](./council) | Run multi-model or multi-perspective panels to critique or hill-climb any artifact. |
+| [`red-team`](./red-team) | Adversarially stress-test designs, AI/agent systems, launches, and security boundaries with break chains. |
 | [`review-loop`](./review-loop) | Closeout pass on your own finished code change until shape, diff, and docs are clean. |
 | [`diff-review`](./diff-review) | Single-pass hygiene and design audit of a git diff, PR diff, or file set. |
 | [`refactor-scratch`](./refactor-scratch) | Refactor code to the clean shape it would have if designed from scratch today. |
