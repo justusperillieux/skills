@@ -3,13 +3,15 @@ name: diff-review
 description: >-
   Single-pass hygiene and design audit of a git diff, PR diff, or specified
   files — naming, stale references, guard/fallback logic, comments, test
-  decoupling, API and auth boundaries, data access bounds, type derivation, and
-  batch failure isolation. Use for a targeted code hygiene/quality audit when
+  hygiene, API boundaries, data access bounds, type derivation, and batch
+  failure isolation. Use for a targeted code hygiene/quality audit when
   structural refactoring and doc updates are not needed. For a full closeout
   pass on your own finished feature before committing or opening a PR, use
   review-loop; for multi-model or multi-perspective panels, start with council.
-  Do not use for bug hunting, correctness-only PR reviews, or behavioral
-  debugging.
+  Do not use for bug hunting or behavioral debugging (use debug-root-cause),
+  dedicated security/threat-model reviews including security-focused PR reviews
+  (use security-audit), whole-service architecture reviews (use
+  backend-design), or test-suite strategy/overhauls (use test-strategy).
 ---
 
 # Diff Review
@@ -71,10 +73,10 @@ Select the target in this order:
 13. **Things that must agree need one owner.** Flag parallel enums, pickers, or
     switches that duplicate a canonical set, and flag undocumented divergences
     between near-twins.
-14. **Identity comes from auth, never from the caller.** Flag public routes or
-    mutations that accept caller-supplied `actorId`/`orgId`/`tenantId` instead
-    of deriving identity from verified auth (except verified internal calls),
-    or fail to verify child resources belong to the auth-derived parent.
+14. **Identity comes from auth, never from the caller.** Flag public routes
+    accepting caller-supplied `actorId`/`orgId`/`tenantId` or missing child
+    ownership checks (hand deep auth/threat reviews to
+    [`security-audit`](../security-audit/SKILL.md)).
 15. **Public API boundaries are thin auth + validation + dispatch.** Flag
     business logic or third-party SDK calls inlined into route handlers instead
     of pushed behind the boundary dispatch.
@@ -104,13 +106,14 @@ Select the target in this order:
 
 ## Tests, Toolchain & Repo Health
 
-22. **Tests verify actual values, not just collection sizes.** Flag tests of
-    deduplication, normalization, or idempotency that assert only `.length`
-    without checking the normalized value.
-23. **Decouple tests from implementation — drive the outermost entry point.**
-    Flag tests wired to internal helpers or mock call counts when the CLI,
-    HTTP, or public API surface gives a fast deterministic signal; flag test
-    harnesses that skip wiring production always sets.
+22. **Tests verify actual values, not just collection sizes.** Flag new tests
+    that assert only `.length` or mock call counts instead of normalized
+    observable outcomes (see [`test-strategy`](../test-strategy/SKILL.md) for
+    full testing rules).
+23. **Decouple tests from implementation.** Flag new tests poking at internal
+    helpers or bypassing real production wiring when an outer public entry
+    point is fast and deterministic (see
+    [`test-strategy`](../test-strategy/SKILL.md)).
 24. **Confirm failing checks are code defects, not toolchain drift.** Flag
     code workarounds written to appease a mismatched local linter/compiler
     instead of reproducing under the pinned CI/deploy toolchain.

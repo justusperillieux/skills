@@ -8,8 +8,9 @@ description: >-
   code-discoverable rosters out of docs, deduplicating overlapping docs, wiring
   a hub-to-leaf doc tree, or auditing repo documentation for drift and clarity.
   For multi-model or multi-perspective doc audits, start with council instead.
-  Not for authoring, editing, trimming, or auditing agent skills (SKILL.md
-  trees — use write-skill instead).
+  Not for pre-code technical RFCs/design docs for upcoming changes (use
+  rfc-design) or authoring, editing, trimming, or auditing agent skills
+  (SKILL.md trees — use write-skill instead).
 ---
 
 # Write Docs

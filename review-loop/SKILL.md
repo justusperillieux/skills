@@ -7,10 +7,10 @@ description: >-
   pass adds nothing. Use after implementing a feature or slice and before
   committing, opening a PR, or calling your work done; or when asked for a
   final cleanup-and-document pass or to "review everything in this change." For
-  a read-only review of someone else's PR, a bug hunt, or a targeted
-  single-pass hygiene check without refactoring/docs, use diff-review or a
-  correctness review instead; for rubric-scored multi-agent hill-climbing, use
-  council.
+  a read-only review of someone else's PR or a targeted single-pass hygiene
+  check without refactoring/docs, use diff-review; for bug hunting or
+  debugging, use debug-root-cause; for rubric-scored multi-agent hill-climbing,
+  use council.
 ---
 
 # Review Loop

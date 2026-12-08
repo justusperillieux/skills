@@ -16,6 +16,14 @@ with [`council`](./council) across multiple models or isolated sessions.
 | [`diff-review`](./diff-review) | Single-pass hygiene and design audit of a git diff, PR diff, or file set. |
 | [`write-docs`](./write-docs) | Write, trim, and audit project docs as a glossary of principles and pointers. |
 | [`review-loop`](./review-loop) | Closeout pass on your own finished change until shape, diff, and docs are clean. |
+| [`keep-files-small`](./keep-files-small) | Keep source files within an agent-readable token budget and install a pre-commit/CI ratchet. |
+| [`debug-root-cause`](./debug-root-cause) | Reproduce, isolate, and falsify hypotheses to fix root causes with regression tests. |
+| [`test-strategy`](./test-strategy) | Design, write, or audit behavior-anchored tests that survive refactoring. |
+| [`rfc-design`](./rfc-design) | Write or review concise technical RFCs with honest tradeoffs, contracts, and rollback plans. |
+| [`backend-design`](./backend-design) | Audit or hill-climb long-term backend architecture, interfaces, edge cases, and operability. |
+| [`sdk-cli-design`](./sdk-cli-design) | Design or audit developer-facing CLIs and SDKs for ergonomics, automation, and stability. |
+| [`security-audit`](./security-audit) | Threat-model and audit code, APIs, auth flows, and CI for exploitable vulnerabilities. |
+| [`fork-patch-queue`](./fork-patch-queue) | Maintain upstream forks with GNU `quilt` patch series so upstream stays cleanly pullable. |
 
 Each skill is a self-contained top-level directory with a `SKILL.md` entry point
 plus any `references/`, `scripts/`, or `templates/` it needs. Skills adapted

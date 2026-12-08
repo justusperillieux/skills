@@ -8,9 +8,10 @@ description: >-
   RFCs, infra, product ideas, skills, or videos). Use when asked for a
   multi-agent or multi-model review, independent second/third opinions from
   separate sessions or distinct lenses, or a scored improvement loop across
-  rounds. Not for single-agent reviews or edits (use diff-review, write-docs,
-  write-skill, or refactor-scratch), sequential feature closeout (use
-  review-loop), or automated metric/benchmark-only tuning loops.
+  rounds. Not for single-agent reviews or edits (use the relevant
+  single-domain skill, e.g. diff-review, security-audit, backend-design,
+  write-docs, write-skill, or refactor-scratch), sequential feature closeout
+  (use review-loop), or automated metric/benchmark-only tuning loops.
 ---
 
 # Council

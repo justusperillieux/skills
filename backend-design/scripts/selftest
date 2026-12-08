@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# selftest — exercise snapshot.mjs against a throwaway git repo.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+script="$here/snapshot.mjs"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+pass=0 fail=0
+expect() {
+  local want="$1" label="$2"; shift 2
+  local got=0; "$@" >"$work/out" 2>&1 || got=$?
+  if [ "$got" = "$want" ]; then pass=$((pass + 1)); echo "ok    $label";
+  else fail=$((fail + 1)); echo "FAIL  $label (exit $got, want $want)"; sed 's/^/      /' "$work/out" | head -8; fi
+}
+
+repo="$work/repo"
+mkdir -p "$repo/src"
+git -C "$repo" init -q -b main
+git -C "$repo" config user.email t@example.invalid
+git -C "$repo" config user.name selftest
+printf 'export const x = 1;\n// ```backticks```\n' > "$repo/src/a.js"
+printf '\000\001\002' > "$repo/src/bin.dat"
+git -C "$repo" add -A && git -C "$repo" commit -qm init
+
+run() { (cd "$repo" && node "$script" "$@"); }
+
+expect 0 "--help exits 0" node "$script" --help
+expect 2 "missing --out rejected" run --path src
+expect 0 "clean snapshot with passing gate succeeds" run --out "$work/s1" --path src --gate "test -f src/a.js"
+test -f "$work/s1/bundle.md" && test -f "$work/s1/manifest.md"
+# Dynamic fence avoids colliding with ``` inside a.js and omits phantom line 3.
+grep -q '````' "$work/s1/bundle.md" && ! grep -q '^   3 |' "$work/s1/bundle.md" && grep -q 'binary (skipped)' "$work/s1/manifest.md"
+expect 0 "dynamic fence, no phantom trailing line, and binary skip verified" true
+
+printf '{"paths":["src"],"gates":["true"]}\n' > "$work/cfg.json"
+expect 0 "--config valid JSON succeeds" run --config "$work/cfg.json" --out "$work/s-cfg"
+printf '{"paths":"src"}\n' > "$work/bad-cfg.json"
+expect 2 "--config non-array paths rejected" run --config "$work/bad-cfg.json" --out "$work/s-bad"
+
+expect 1 "stdout-only failing gate fails and prints diagnostics" bash -c "cd '$repo' && node '$script' --out '$work/s2' --path src --gate 'echo FAILURE_DETAIL && exit 1' 2>&1 | grep -q FAILURE_DETAIL && exit 1"
+expect 1 "mutating gate blocks snapshot" run --out "$work/s3" --path src --gate "echo mut >> src/a.js"
+git -C "$repo" checkout -q -- src/a.js
+expect 1 "dirty file blocks snapshot" bash -c "cd '$repo' && echo dirty >> src/a.js && node '$script' --out '$work/s4' --path src"
+git -C "$repo" checkout -q -- src/a.js
+expect 1 "over-token budget blocks snapshot" run --out "$work/s5" --path src --max-tokens 1
+
+echo; echo "$pass passed, $fail failed"
+[ "$fail" -eq 0 ]
