@@ -11,7 +11,8 @@ description: >-
   multi-perspective design critique, start with council instead. Do not use for
   open-ended product ideation/market research (use product-discovery), SQL
   schema migration/backfill mechanics (use data-migrations; load it alongside
-  for DDL sections in a migration RFC), or writing or trimming living project
+  for DDL sections in a migration RFC), adversarial break-it or pre-mortem
+  stress tests of a spec (use red-team), or writing or trimming living project
   docs such as READMEs, architecture guides, and runbooks (use write-docs).
 ---
 
