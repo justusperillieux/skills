@@ -65,10 +65,10 @@ Compact, high-signal toolchain defaults and non-obvious footguns (no
 | Skill | Focus |
 |-------|-------|
 | [`lang-python`](./lang-python) | `uv`, `ruff`, `ty`/`pyright`, `pytest`, typing, `asyncio`, and subprocess/encoding footguns. |
-| [`lang-go`](./lang-go) | Concurrency, `context`, `net/http`, error wrapping, slice aliasing, and `-race` testing. |
+| [`lang-go`](./lang-go) | Concurrency, `context`, `net/http`, error wrapping, slice aliasing, `-race` testing, and package layout. |
 | [`lang-typescript`](./lang-typescript) | Strict TS, boundary schema validation, discriminated unions, `fetch`/`AbortSignal`, and ESM. |
 | [`lang-shell`](./lang-shell) | Defensive Bash/POSIX quoting, `set -euo pipefail` traps, GNU/BSD portability, and `shellcheck`. |
-| [`lang-rust`](./lang-rust) | Error boundaries, async Tokio/mutex traps, `unsafe` invariants, checked casts, and `clippy`. |
+| [`lang-rust`](./lang-rust) | Error boundaries, async Tokio/mutex traps, `unsafe` invariants, checked casts, `clippy`, and crate/workspace layout. |
 | [`lang-swift`](./lang-swift) | Swift 6 strict concurrency, actor reentrancy, SwiftUI state ownership, and lifecycle cancellation. |
 | [`lang-terraform-helm`](./lang-terraform-helm) | HCL (`for_each`, validation, `lifecycle`) and Helm Go-template (`nindent`, falsy defaults, `lookup`). |
 

@@ -1,13 +1,15 @@
 ---
 name: lang-go
 description: >-
-  Modern Go coding defaults and non-obvious footguns (context propagation,
+  Modern Go coding defaults, non-obvious footguns (context propagation,
   goroutine lifecycles, error wrapping, net/http & resource cleanup, slice
-  aliasing, typed-nil interfaces, and race detection). Use when writing,
-  editing, or reviewing Go code, or as a language overlay during diff-review,
-  review-loop, or council passes. Language overlay: for bug investigations
-  (debug-root-cause), closeout loops (review-loop), or architecture
-  (backend-design), lead with that skill and load this alongside.
+  aliasing, typed-nil interfaces, race detection), and module/package layout.
+  Use when writing, editing, or reviewing Go code, or as a language overlay
+  during diff-review, review-loop, or council passes. Leads for Go-specific
+  layout questions (package placement, local import cycles, internal
+  visibility); for bug investigations (debug-root-cause), closeout loops
+  (review-loop), multi-package restructures (refactor-scratch), or whole-service
+  architecture (backend-design), lead with that skill and load this alongside.
 ---
 
 # Go Best Practices & Footguns
@@ -19,7 +21,9 @@ skill's action mode and gates govern.
 
 ## Toolchain & Verification
 
-Run from each affected Go module (or the repo's workspace-aware CI entry point):
+When execution is permitted by the active task or primary skill's action mode,
+run the repository's own CI/Makefile checks first. When none exist, fall back
+to these per affected Go module (or workspace-aware entry point):
 - **Format:** `gofmt -l .` must produce **empty output** (`gofmt -l` exits `0`
   even when listing unformatted files).
 - **Vet & lint:** `go vet ./...` and `golangci-lint run` (when configured).
@@ -60,3 +64,11 @@ Run from each affected Go module (or the repo's workspace-aware CI entry point):
      non-nil interface (`err != nil` is true) — return untyped `nil`.
 7. **Keep interfaces small and consumer-owned.** Define 1–3 method interfaces
    at the consumer side instead of exporting giant producer interfaces.
+
+## Module & Package Layout
+
+When creating a new Go module or application, extracting packages, fixing import
+cycles, or reviewing package boundaries, read
+[references/package-layout.md](references/package-layout.md). Skip it for
+routine edits inside existing packages or diffs that don't add, move, or
+re-export packages.
