@@ -4,12 +4,23 @@
 
 Reusable agent skills for common workflows, portable across coding agents.
 
+Most domain skills include a `## Council pack` (rubric, objective gates, and
+orthogonal reviewer perspectives) so they work both standalone and composed
+with [`council`](./council) across multiple models or isolated sessions.
+
 | Skill | What it does |
 |-------|--------------|
-| [`write-skill`](./write-skill) | Author, review, or refine a reusable agent skill (`SKILL.md` + optional scripts, references, and templates) following progressive disclosure and validation conventions. |
+| [`write-skill`](./write-skill) | Author, refactor, or audit reusable agent skills. |
+| [`council`](./council) | Run multi-model or multi-perspective panels to critique or hill-climb any artifact. |
+| [`refactor-scratch`](./refactor-scratch) | Refactor code to the clean shape it would have if designed from scratch today. |
+| [`diff-review`](./diff-review) | Single-pass hygiene and design audit of a git diff, PR diff, or file set. |
+| [`write-docs`](./write-docs) | Write, trim, and audit project docs as a glossary of principles and pointers. |
+| [`review-loop`](./review-loop) | Closeout pass on your own finished change until shape, diff, and docs are clean. |
 
-Each skill is a self-contained top-level directory with a `SKILL.md` entry point,
-plus any `references/`, `scripts/`, or `templates/` it genuinely needs.
+Each skill is a self-contained top-level directory with a `SKILL.md` entry point
+plus any `references/`, `scripts/`, or `templates/` it needs. Skills adapted
+from external sources carry their upstream `LICENSE` and a `## Provenance`
+section inside the skill directory.
 
 ## Install
 
@@ -28,15 +39,6 @@ plus any `references/`, `scripts/`, or `templates/` it genuinely needs.
 
 ## Adding a skill
 
-Use [`write-skill`](write-skill/SKILL.md) to author a new skill, add it to the
-table above, and run:
-
-```sh
-node scripts/check-skills.mjs
-```
-
-The checker verifies frontmatter (`name` matches directory, valid slug,
-`description` within 1024 characters, no reserved-name collisions), README
-indexing, and every relative Markdown link. Skills adapted from external sources
-keep the upstream `LICENSE` beside them and a `Provenance` section stating what
-changed.
+Follow [`write-skill`](write-skill/SKILL.md), add the skill to the table above,
+and run `node scripts/check-skills.mjs` (see
+[`scripts/check-skills.mjs`](scripts/check-skills.mjs) for enforced checks).

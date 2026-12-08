@@ -1,0 +1,173 @@
+---
+name: council
+description: >-
+  Run an independent panel ("council") of 3+ isolated agent sessions — across
+  different model families when available, or one model assigned orthogonal
+  perspective lenses — for adversarial/red-team critique, cross-model review,
+  or multi-round rubric-scored refinement of any artifact (code, UI, UX, docs,
+  RFCs, infra, product ideas, skills, or videos). Use when asked for a
+  multi-agent or multi-model review, independent second/third opinions from
+  separate sessions or distinct lenses, or a scored improvement loop across
+  rounds. Not for single-agent reviews or edits (use diff-review, write-docs,
+  write-skill, or refactor-scratch), sequential feature closeout (use
+  review-loop), or automated metric/benchmark-only tuning loops.
+---
+
+# Council
+
+A single agent reviewing its own work drifts upward and misses its own blind
+spots. `council` runs **3 or more fresh, isolated reviewers** against the exact
+same frozen artifact, verifies every claim before acting, executes the
+highest-leverage fixes, and (in `hill-climb` mode) re-scores against a fixed
+reference until the target clears a stated bar.
+
+This skill owns **only the multi-agent protocol** — isolation, reference
+anchoring, claim verification, synthesis, and round tracking. Domain rubrics,
+gates, and reviewer perspectives live in the active domain skill's
+`## Council pack` (e.g., [`write-skill`](../write-skill/SKILL.md),
+[`write-docs`](../write-docs/SKILL.md), [`diff-review`](../diff-review/SKILL.md)).
+
+## Modes
+
+| Mode | When to use | Rounds | Output |
+|---|---|---|---|
+| **`critique`** | Early ideas, RFCs, skills, diffs, docs, one-shot multi-perspective audits | 1 (optional 2nd after major fixes) | Verified findings + prioritized fixes |
+| **`hill-climb`** | Iteratively raising code, UI, UX, docs, or architecture toward a high bar | Up to cap (default 3) until bar clears or plateaus | Tracked score + reference-gap ledger per round |
+
+## Council pack contract
+
+Domain skills plug into `council` by defining a `## Council pack` section (or
+`references/council.md`) with these fields:
+
+- **Mode:** `critique`, `hill-climb`, or `both`.
+- **Artifact & gates:** what gets frozen for reviewers and which objective
+  checks must pass before a round starts.
+- **Reference & anchor:** *(required when `hill-climb` is supported)* what
+  serves as the frozen reference (or `none (unanchored)`) and what `10 / 7 / 5
+  / <5` mean in this domain.
+- **Rubric:** scored dimensions or audit criteria.
+- **Perspectives:** 3–5 orthogonal reviewer lenses (role + focus + what it
+  catches that others miss).
+- **Fix handoffs:** sibling skills (by canonical name) that execute changes
+  between rounds.
+
+## Panel setup
+
+Minimum **3 independent reviewers** so one outlier can be outvoted. Every
+reviewer runs in a **fresh session with zero author history** — never pass your
+own plan, rationale, or excuses.
+
+1. **Multi-model panel *(preferred)*:** Dispatch 3+ reviewers across different
+   model families (e.g., Claude, Gemini, GPT) when the harness supports
+   multi-provider delegation and the user permits it.
+2. **Single-model + orthogonal perspectives:** Spawn 3+ isolated sessions of
+   the available model, assigning each seat **one distinct perspective lens**
+   from the domain skill's `Council pack` (never 3 identical prompts on one
+   model).
+3. **No multi-session support *(fallback)*:** If the harness cannot spawn
+   isolated sessions, **stop and inform the user** (or emit the frozen brief +
+   per-seat prompts for separate CLI/chat sessions). Never roleplay multiple
+   reviewers inside a single context window.
+
+**Scoring rule under perspectives (`hill-climb`):** Every scored seat must
+inspect the **full artifact** and score **every rubric dimension + Overall**
+(perspectives guide emphasis without hiding files or rules). Disjoint
+file/rule partitions (e.g., one seat reading only frontmatter) belong in
+`critique` mode only.
+
+If a reviewer errors, times out, or omits required scores, record `no score` or
+rerun it — never fabricate or interpolate a score. If a model hits quota
+mid-series, swap in another seat and start a separate trend line for it.
+
+## Workflow
+
+### 0. Configure the run
+
+- Load the active domain skill's `Council pack` (invoke by skill name if
+  installed standalone). If no domain skill exists, draft a concise inline
+  brief (artifact, 3–6 rubric criteria, and 3 orthogonal perspectives).
+- Confirm or set defaults before Round 1:
+  - **Action mode:** `fix` (default) vs. `review-only` (report verified
+    findings without editing).
+  - **Council mode:** `critique` vs. `hill-climb`.
+  - **Stopping parameters *(hill-climb)*:** target bar (e.g., gap `≥ -0.5` vs.
+    best reference and zero verified high findings), round cap (default `3`),
+    and plateau threshold (default `< 0.25` gap gain across two consecutive
+    rounds).
+
+### 1. Freeze the artifact & run objective gates
+
+- Pin the exact input every reviewer inspects (commit SHA, diff, captured
+  screenshots, bundled files, or frozen doc revision).
+- Run every objective gate defined by the domain skill (build, tests, lint,
+  type-check, domain validators). **A red gate blocks the round** — fix
+  objective failures first so reviewers do not spend the round reporting what
+  automated checks already caught.
+
+### 2. Establish the brief *(and frozen reference for `hill-climb`)*
+
+Fill in a working copy of [`templates/brief.md`](templates/brief.md) once per
+series and [`templates/round-delta.md`](templates/round-delta.md) for each
+round. Keep the brief, rubric, anchor, scope, and frozen reference **fixed**
+across rounds; changing scope or references starts a new series.
+
+- **Why a frozen reference matters (`hill-climb`):** Reviewers drift upward
+  across rounds even on unchanged artifacts. Include 1–3 frozen reference
+  examples of "great" alongside the target, have every seat score both on the
+  same scale, and track the **gap (`target − best_reference`)** per seat and
+  category so drift cancels out. If no reference is practical, note in the
+  brief and ledger that raw scores are unanchored.
+
+### 3. Dispatch the panel in parallel
+
+Give every seat the exact frozen artifact (plus frozen reference if
+`hill-climb`), the base brief (including its `Output Contract`), the round
+delta, and its assigned perspective lens.
+
+Keep reviewers **read-only** (via tool scoping where supported, or explicitly
+in the reviewer prompt when the harness lacks read-only scoping). Never share
+one reviewer's output with another during the same round.
+
+### 4. Verify every claim before acting
+
+Reviewers hallucinate paths, misread code, or contradict project constraints.
+Before accepting any finding:
+
+1. Inspect the exact cited location in the artifact yourself.
+2. Mark each finding **verified**, **rejected** (with the concrete observed
+   state), or **deferred** (out of scope or requires a user decision).
+3. Prioritize verified findings:
+   - **Shared-rubric panels:** consensus (2+ seats) first, then verified
+     high-severity single-seat findings.
+   - **Disjoint-lens `critique` panels:** prioritize verified findings directly
+     by severity and leverage (cross-seat consensus is not expected on
+     lens-exclusive checks).
+   - **Tradeoffs / disagreements:** follow house conventions or surface both
+     sides to the user when the choice is material.
+
+### 5. Execute fixes *(skip if `review-only`)*
+
+- If running in `review-only` mode, skip Step 5 and present the verified report
+  in Step 6.
+- Otherwise implement verified fixes via the domain skill's fix handoffs (e.g.,
+  [`refactor-scratch`](../refactor-scratch/SKILL.md),
+  [`write-docs`](../write-docs/SKILL.md),
+  [`diff-review`](../diff-review/SKILL.md)), then re-run all objective gates.
+
+### 6. Record the round & stop or loop
+
+Copy [`templates/rounds.md`](templates/rounds.md) to a scratch note outside the
+skill directory (never edit the installed template in place, and do not commit
+temporary council logs unless requested) and log the round.
+
+**Stop when any of these holds:**
+- `review-only`: Round 1 findings are verified and presented.
+- `critique` (fix mode): verified findings are fixed and gates pass (run a
+  second round only if fixes were architectural/major or the user asked for a
+  re-check).
+- `hill-climb`: target clears the stated bar, round cap is reached, or two
+  consecutive rounds stay below the plateau threshold.
+
+Report transparently: panel seats (models + lenses), score/gap trend (if
+scored), verified changes applied, rejected claims with reasons, and any open
+tradeoffs.

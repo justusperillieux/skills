@@ -73,8 +73,11 @@ function markdownFiles(dir) {
   });
 }
 
-function stripFencedCode(markdown) {
-  return markdown.replace(/^(`{3,}|~{3,}).*\n[\s\S]*?^\1[ \t]*$/gm, "");
+function stripCode(markdown) {
+  return markdown
+    .replace(/\r\n/g, "\n")
+    .replace(/^[ \t]*(`{3,}|~{3,}).*\n[\s\S]*?^[ \t]*\1[ \t]*$/gm, "")
+    .replace(/(`+)[^`\n]*?\1/g, "");
 }
 
 for (const skill of skills) {
@@ -111,7 +114,7 @@ for (const skill of skills) {
 
 const readmePath = join(root, "README.md");
 if (existsSync(readmePath)) {
-  const readmeText = stripFencedCode(readFileSync(readmePath, "utf8"));
+  const readmeText = stripCode(readFileSync(readmePath, "utf8"));
   for (const skill of skills) {
     const linked = new RegExp(
       `\\]\\((\\.\\/)?${skill}(\\/|\\/SKILL\\.md)?\\)`,
@@ -127,12 +130,20 @@ const allMarkdown = [
   ...skills.flatMap((s) => markdownFiles(join(root, s))),
 ];
 
+const linkPattern = /\]\(([^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\)/g;
+
 for (const file of allMarkdown) {
   if (!existsSync(file)) continue;
-  const text = stripFencedCode(readFileSync(file, "utf8"));
-  for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+  const text = stripCode(readFileSync(file, "utf8"));
+  for (const [, target] of text.matchAll(linkPattern)) {
     if (/^(https?:|mailto:|#)/.test(target)) continue;
-    const cleanTarget = decodeURIComponent(target.split("#")[0]);
+    let cleanTarget;
+    try {
+      cleanTarget = decodeURIComponent(target.split("#")[0]);
+    } catch {
+      problems.push(`${file.slice(root.length + 1)}: malformed link ${target}`);
+      continue;
+    }
     if (!cleanTarget) continue;
     const resolved = resolve(dirname(file), cleanTarget);
     if (!existsSync(resolved)) {

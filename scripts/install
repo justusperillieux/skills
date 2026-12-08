@@ -13,16 +13,26 @@ set -euo pipefail
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 dry=0
 targets=()
+parse_opts=1
+
+usage() {
+  sed -n '2,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+}
 
 for arg in "$@"; do
-  case "$arg" in
-    --dry-run|-n) dry=1 ;;
-    --help|-h)
-      sed -n '2,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
-      exit 0
-      ;;
-    *) targets+=("$arg") ;;
-  esac
+  if [ "$parse_opts" = 1 ]; then
+    case "$arg" in
+      --dry-run|-n) dry=1; continue ;;
+      --help|-h) usage; exit 0 ;;
+      --) parse_opts=0; continue ;;
+      -*)
+        echo "install: unknown option: $arg" >&2
+        usage >&2
+        exit 2
+        ;;
+    esac
+  fi
+  targets+=("$arg")
 done
 
 if [ "${#targets[@]}" -eq 0 ]; then

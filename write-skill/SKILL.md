@@ -1,123 +1,142 @@
 ---
 name: write-skill
 description: >-
-  Author, refactor, or review a reusable agent skill (SKILL.md plus optional
-  references, scripts, and templates). Use when creating a new skill, extracting
-  a repeated workflow or correction into a skill, splitting an overgrown
-  SKILL.md with progressive disclosure, or auditing an existing skill's
-  triggering description, structure, and portability. Do not use for
-  project-specific repo rules that belong in AGENTS.md or CLAUDE.md, or for
-  general README documentation (use a docs skill instead).
+  Author, refactor, trim, or audit a reusable agent skill (SKILL.md plus
+  optional references, scripts, and templates). Use when creating a new skill,
+  extracting a repeated workflow or correction into a skill, wiring a skill to
+  work with council, splitting an overgrown SKILL.md with progressive
+  disclosure, or auditing an existing skill's triggering description,
+  structure, and portability. For multi-model or multi-perspective skill
+  panels, start with council instead. Do not use for project-specific repo
+  rules (AGENTS.md / CLAUDE.md) or general project docs (use write-docs).
 ---
 
 # Write Skill
 
-A skill is a **reusable operating procedure** loaded on demand. It exists to
-prevent recurring agent failure modes or encode a specialized workflow that
-general coding instincts do not cover. Every line competes for context window
-budget — if a capable agent already does it reliably without being told, cut it.
+A skill is a **reusable operating procedure** loaded on demand to prevent
+recurring agent failure modes or encode a specialized workflow. Every line
+competes for context window budget — if a capable agent already does it
+reliably without being told, cut it.
 
 Read [`references/patterns.md`](references/patterns.md) when choosing a skill
-archetype, tuning a `description` that under- or over-triggers, or checking
-frontmatter portability.
+archetype, tuning a `description` that under- or over-triggers, designing
+orthogonal council perspectives, or checking frontmatter field specs.
 
-## Before writing: does this earn a skill?
+## Mode & eligibility
 
-Write a skill when the work is **repeatable across projects or sessions** and
-involves non-obvious steps, judgment criteria, or deterministic checks.
+Select the mode before starting:
+- **Create:** follow Steps 1–7.
+- **Refactor / trim:** inspect the existing skill, skip to Step 3–7 as needed.
+- **Audit-only:** run Step 6 checks read-only and report findings with
+  `file:line` citations, severity, and concrete fixes (do not edit files).
 
-Do **not** write a skill when:
-- The rules only apply to one repository (put those in `AGENTS.md` / `CLAUDE.md`).
-- It is a one-off task with no reusable procedure.
-- An existing skill already owns the job — extend or refine it instead of
-  creating a near-duplicate.
+Do **not** create a new skill when the rules only apply to one repo (put them
+in `AGENTS.md` / `CLAUDE.md`) or an existing skill already owns the job
+(extend it instead).
 
 ## Workflow
 
 1. **Pin down the job and boundary.**
-   - Name the exact recurring task or failure mode the skill fixes.
+   - Name the recurring task or failure mode the skill fixes.
    - List 3 concrete user prompts that *should* activate it and 2 adjacent
-     prompts that *should not* (and name which skill or workflow owns those).
-   - Check existing skills in the repo so responsibilities do not overlap.
+     near-misses that *should not* (naming the sibling skill or workflow that
+     owns each near-miss).
+   - Check sibling skills so responsibilities do not overlap.
 
 2. **Choose the name and minimal layout.**
-   - Pick a short, lowercase, hyphen-separated slug (prefer verb-noun like
-     `write-docs`, `diff-review`, `ratchet-files`; max 64 chars).
-   - Confirm the name matches the directory (`<name>/SKILL.md`) and does not
-     collide with bundled skills or aliases (checked by
-     `scripts/check-skills.mjs`).
-   - Start with just `SKILL.md`. Add `references/`, `scripts/`, or `templates/`
-     only when they concretely earn their keep — never create empty folders.
+   - Pick an intuitive, lowercase, hyphen-separated slug (`<name>/SKILL.md`)
+     following the frontmatter spec in [`references/patterns.md`](references/patterns.md).
+     Avoid jargon or opaque metaphors.
+   - Confirm the name does not shadow a bundled command or alias (when inside a
+     skills repo with `scripts/check-skills.mjs`, verify against its reserved
+     list).
+   - Start with `SKILL.md` alone; add `references/`, `scripts/`, or
+     `templates/` only when they concretely earn their keep.
 
 3. **Write the `description` first.**
-   - Because agents use **progressive disclosure**, `name` and `description` are
-     the *only* fields read before activation. Treat `description` as the
-     routing contract, not a tagline.
-   - Include: (a) what the skill produces or does, (b) concrete trigger
-     situations and user phrasings, and (c) explicit exclusions when an adjacent
-     skill exists.
-   - Keep it direct, third-person or imperative, and well under the 1024-char
-     limit (typically 150–450 chars).
+   - Because agents use progressive disclosure, `name` and `description` are
+     the *only* fields read before activation — treat `description` as the
+     routing contract.
+   - State: (a) what the skill produces or does, (b) concrete trigger moments
+     and user phrasings, and (c) explicit exclusions / sibling handoffs.
 
 4. **Draft `SKILL.md` for execution.**
-   - **Opening (2–4 sentences):** state the core mental model or governing rule.
+   - **Opening (2–4 sentences):** core mental model or governing rule.
    - **Workflow:** numbered steps with clear inputs, decision branches, and an
      explicit **done / stopping condition**.
-   - **Rules & failure modes:** focus on mistakes agents actually make. Use
-     terse Good vs. Bad examples wherever a rule could be misread.
+   - **Rules & failure modes:** focus on mistakes agents actually make; use
+     terse Good vs. Bad examples where a rule could be misread.
+   - **Council pack *(when the domain benefits from multi-agent review)*:**
+     add a `## Council pack` section (or `references/council.md` if bulky)
+     conforming to the canonical schema in [`council`](../council/SKILL.md)
+     (invoke skill `council` by name if installed standalone).
    - **Conditional pointers:** when linking to `references/` or `scripts/`,
-     state *when* the agent should read or run them so it does not load
-     unneeded files eagerly.
-   - Aim for roughly 50–250 lines in `SKILL.md`. If it grows past ~300 lines,
-     split deep domain detail or stack-specific rules into `references/`.
+     state *when* to read or run them so agents do not load them eagerly.
+   - Aim for ~50–250 lines in `SKILL.md`; push deep or stack-specific detail
+     into `references/`.
 
 5. **Prefer scripts over prose for deterministic work.**
-   - If a step relies on repeatable validation, parsing, file scanning, or
-     scaffolding, put an executable helper in `scripts/` (with `--help` and
-     non-zero exit on failure) rather than telling the agent to improvise shell
-     pipelines every run.
-   - For non-trivial scripts, include a fast `scripts/selftest` and run it.
+   - Put repeatable validation, parsing, scanning, or scaffolding into an
+     executable helper in `scripts/` (with `--help` and non-zero exit on
+     failure) plus a fast `scripts/selftest` when non-trivial.
 
 6. **Pressure-test and trim.**
-   - **Trigger test:** read *only* `name` and `description` against your 3
-     positive prompts and 2 near-misses from step 1. Tighten the wording until
-     every positive match is obvious and every near-miss is excluded.
-   - **Cold-start trace:** walk through `SKILL.md` as an agent with zero prior
-     conversation context. Verify every required input, edge case, fallback,
-     and stopping rule is explicit.
-   - **Token cut:** delete generic advice ("write clean code", "be thorough"),
-     motivation essays, and anything duplicated between `SKILL.md` and
-     `references/`.
-   - **Execute:** run every script or command the skill prescribes to confirm
-     it works cleanly.
+   - **Trigger test:** read *only* `name` and `description` alongside sibling
+     descriptions against your positive prompts and near-misses from Step 1.
+   - **Cold-start trace:** walk through `SKILL.md` with zero prior context;
+     verify inputs, branches, fallbacks, and stopping criteria are explicit.
+   - **Token cut:** delete generic advice, motivation essays, and anything
+     duplicated across `SKILL.md` and `references/`.
+   - **Council pass *(optional — for core or complex skills)*:** run
+     [`council`](../council/SKILL.md) in `critique` mode using the pack below.
 
 7. **Wire, attribute, and validate.**
-   - If the skill is adapted from an external source, place the upstream
-     `LICENSE` file in the skill directory and add a `## Provenance` section
-     naming the upstream repo/commit and what changed.
-   - Add a one-line row for the skill in the repository's root `README.md`.
-   - Run the repository validator and dry-run installer (when present):
-     ```sh
-     node scripts/check-skills.mjs
-     scripts/install --dry-run
-     ```
-   - Done when the validator reports `0 problem(s)`, scripts pass, and every
-     relative link resolves.
+   - If adapted from an external source, keep the upstream `LICENSE` in the
+     skill directory and add a `## Provenance` section citing the upstream
+     URL/commit and what changed.
+   - **In a multi-skill repo that ships root tooling:** add a one-line row to
+     the root `README.md` and run `node scripts/check-skills.mjs` (plus
+     `scripts/install --dry-run` if present).
+   - **Standalone (any other repo):** verify frontmatter slug/length, no
+     reserved-name collision, all relative Markdown links resolve, and every
+     bundled script/selftest passes.
+   - Done when all checks pass with zero broken links or unresolved findings.
 
 ## Rules
 
-- **One skill, one job.** If a skill needs two unrelated workflows, split it
-  into two skills — or add a thin orchestrator skill that sequences them
-  without copying their rules.
+- **One skill, one job.** Split unrelated workflows into separate skills, or
+  add a thin orchestrator that sequences them without copying their rules.
 - **One home per fact.** Never copy rules from `references/` or sibling skills
   into `SKILL.md`. Link to the owner instead.
-- **Stay harness-portable.** Write instructions using standard tools and
-  relative paths inside the skill directory. Never hardcode absolute machine
-  paths (`~/...` or `/Users/...`) inside a skill. If a harness-specific feature
-  helps (e.g., a bundled slash command or `allowed-tools`), frame it as
-  optional ("where available").
-- **Explicit verification beats good intentions.** Every skill that modifies
-  files or state must tell the agent how to verify its work before reporting
-  done.
-- **No silent shadowing.** Never name a skill after a bundled command or alias
-  (such as `review`, `code-review`, `init`, `simplify`, `schedule`).
+- **Stay harness-portable.** Use standard tools and relative paths inside the
+  skill directory; never hardcode absolute machine paths. When referencing a
+  sibling skill, name it canonically so it works both in-repo (`../<skill>/SKILL.md`)
+  and standalone. Frame harness-specific features (e.g., `allowed-tools` or
+  bundled slash commands) as optional.
+
+## Council pack
+
+Use with [`council`](../council/SKILL.md) to audit new or revised skills.
+
+- **Mode:** `critique`
+- **Artifact & gates:** the skill directory (`SKILL.md`, `references/`,
+  `scripts/`, `templates/`) plus sibling skill frontmatters (and root
+  `README.md` row if in a multi-skill repo). Gate: validator (`scripts/check-skills.mjs`
+  if present) and any bundled scripts/selftests pass.
+- **Rubric:** trigger precision & non-overlap, cold-start executability, signal
+  density (token discipline), harness portability, verification rigor, and
+  council/sibling composability.
+- **Perspectives:**
+  1. **Trigger Router** — Reads *only* `name` + `description` alongside sibling
+     descriptions. Tests positive and near-miss prompts for under-triggering,
+     over-triggering, and sibling collisions.
+  2. **Cold-Start Executor** — Follows `SKILL.md` literally with zero prior
+     context. Flags missing inputs, ambiguous branches, contradictions, broken
+     links, and weak stopping criteria.
+  3. **Token & Portability Auditor** — Cuts generic model-basics lectures,
+     duplicated facts across files, single-harness assumptions or hardcoded
+     paths, and provenance/licensing gaps.
+- **Fix handoffs:** apply verified skill edits directly (without re-entering
+  Step 6's `council` pass unless running an explicit second round), update
+  project docs via [`write-docs`](../write-docs/SKILL.md), and re-run
+  validation checks.
