@@ -3,12 +3,13 @@ name: write-skill
 description: >-
   Author, refactor, trim, or audit a reusable agent skill (SKILL.md plus
   optional references, scripts, and templates). Use when creating a new skill,
-  extracting a repeated workflow or correction into a skill, wiring a skill to
-  work with council, splitting an overgrown SKILL.md with progressive
+  extracting a named repeated workflow or correction into a skill, wiring a
+  skill to work with council, splitting an overgrown SKILL.md with progressive
   disclosure, or auditing an existing skill's triggering description,
-  structure, and portability. For multi-model or multi-perspective skill
-  panels, start with council instead. Do not use for project-specific repo
-  rules (AGENTS.md / CLAUDE.md) or general project docs (use write-docs).
+  structure, and portability. For multi-agent skill panels, start with council.
+  Do not use for surveying sessions or history to decide which skills to create
+  (use suggest-skill), project-specific repo rules (AGENTS.md / CLAUDE.md), or
+  general project docs (use write-docs).
 ---
 
 # Write Skill
