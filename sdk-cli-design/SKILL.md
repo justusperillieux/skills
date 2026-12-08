@@ -9,7 +9,8 @@ description: >-
   SDK, or client library API surface. For multi-model or multi-perspective DX
   audits, start with council instead. Do not use for internal backend
   architecture (use backend-design), pre-code cross-team RFCs with competing
-  options and rollout plans (use rfc-design), or visual web UI/frontend design.
+  options and rollout plans (use rfc-design), or visual web UI / UX work (use
+  ui-design or ux-audit).
 ---
 
 # SDK & CLI Design

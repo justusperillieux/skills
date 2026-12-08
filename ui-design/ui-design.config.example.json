@@ -1,0 +1,15 @@
+{
+  "baseUrl": "http://localhost:3000",
+  "allowedOrigins": [],
+  "viewports": [
+    { "name": "desktop", "width": 1440, "height": 900 },
+    { "name": "mobile", "width": 390, "height": 844 }
+  ],
+  "storageState": "",
+  "waitUntil": "load",
+  "settleMs": 300,
+  "screens": [
+    { "name": "home", "path": "/", "expectedPathPrefix": "/" },
+    { "name": "dashboard", "path": "/dashboard", "expectedPathPrefix": "/dashboard", "readySelector": "main" }
+  ]
+}

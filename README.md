@@ -26,6 +26,10 @@ with [`council`](./council) across multiple models or isolated sessions.
 | [`fork-patch-queue`](./fork-patch-queue) | Maintain upstream forks with GNU `quilt` patch series so upstream stays cleanly pullable. |
 | [`cloud-infra`](./cloud-infra) | Design, edit, or audit Terraform/OpenTofu stacks and Kubernetes/fleet IaC with plan-first safety. |
 | [`networking`](./networking) | Design, configure, audit, or debug cloud, host, and Kubernetes networking — routing, DNS, TLS, load balancing, and policies. |
+| [`product-discovery`](./product-discovery) | Frame product problems, research substitutes, map riskiest assumptions, and size validation experiments. |
+| [`ux-audit`](./ux-audit) | Audit and improve user flows, IA, onboarding, empty/loading/error states, and accessibility. |
+| [`ui-design`](./ui-design) | Audit, style, and polish web/app UI visual craft with Playwright captures and overflow checks. |
+| [`video`](./video) | Make motion-graphics videos in code (Remotion) with cue-locked audio, human timing, and verified claims. |
 
 Each skill is a self-contained top-level directory with a `SKILL.md` entry point
 plus any `references/`, `scripts/`, or `templates/` it needs. Skills adapted

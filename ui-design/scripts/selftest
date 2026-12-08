@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# selftest — validate CLI/config/security guards in capture.mjs & overflow.mjs
+# without requiring Playwright or a live server.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+pass=0 fail=0
+expect() {
+  local want="$1" label="$2"; shift 2
+  local got=0; "$@" >"$work/out" 2>&1 || got=$?
+  if [ "$got" = "$want" ]; then pass=$((pass + 1)); echo "ok    $label";
+  else fail=$((fail + 1)); echo "FAIL  $label (exit $got, want $want)"; sed 's/^/      /' "$work/out" | head -8; fi
+}
+
+expect 0 "capture --help exits 0" node "$here/capture.mjs" --help
+expect 0 "overflow --help exits 0" node "$here/overflow.mjs" --help
+expect 2 "capture missing args exits 2" node "$here/capture.mjs"
+expect 2 "overflow missing args exits 2" node "$here/overflow.mjs"
+expect 2 "capture unknown flag exits 2" node "$here/capture.mjs" --bogus
+expect 2 "overflow non-numeric tolerance exits 2" node "$here/overflow.mjs" --config "$work/x.json" --tolerance abc
+expect 2 "overflow huge tolerance (>100) exits 2" node "$here/overflow.mjs" --config "$work/x.json" --tolerance 999999999999999999999
+
+printf '{"baseUrl":"http://localhost:3000","viewports":[],"screens":[{"name":"home","path":"/"}]}\n' > "$work/empty-vp.json"
+expect 2 "empty viewports[] rejected" node "$here/overflow.mjs" --config "$work/empty-vp.json"
+
+printf '{"baseUrl":"http://localhost:3000","screens":[{"name":"../escape","path":"/"}]}\n' > "$work/escape.json"
+expect 2 "path-traversal screen name rejected" node "$here/capture.mjs" --config "$work/escape.json" --out "$work/out1"
+
+printf '{"baseUrl":"http://localhost:3000","screens":[{"name":"evil","path":"https://evil.example/"}]}\n' > "$work/origin.json"
+expect 2 "disallowed cross-origin screen URL rejected" node "$here/capture.mjs" --config "$work/origin.json" --out "$work/out2"
+
+printf '{"baseUrl":"http://localhost:3000","screens":[{"name":"a","path":"/"},{"name":"a","path":"/b"}]}\n' > "$work/dup.json"
+expect 2 "duplicate screen name rejected" node "$here/capture.mjs" --config "$work/dup.json" --out "$work/out3"
+
+mkdir -p "$work/nonempty" && touch "$work/nonempty/stale.png"
+printf '{"baseUrl":"http://localhost:3000","screens":[{"name":"home","path":"/"}]}\n' > "$work/ok.json"
+expect 2 "capture refuses non-empty --out without --allow-non-empty" node "$here/capture.mjs" --config "$work/ok.json" --out "$work/nonempty"
+
+echo; echo "$pass passed, $fail failed"
+[ "$fail" -eq 0 ]

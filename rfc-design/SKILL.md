@@ -6,10 +6,12 @@ description: >-
   tradeoffs, data/API/failure-mode design, and rollout/rollback plan. Use when
   turning an ambiguous feature, architectural change, or migration into an
   aligned engineering plan, or when reviewing a technical spec before
-  implementation. For multi-model or multi-perspective design critique, start
-  with council instead. Do not use for open-ended product ideation/market
-  research, or for writing or trimming living project docs such as READMEs,
-  architecture guides, and runbooks (use write-docs).
+  implementation (if the change is mainly a UX flow redesign, run ux-audit
+  first and use its findings as the problem framing here). For multi-model or
+  multi-perspective design critique, start with council instead. Do not use for
+  open-ended product ideation/market research (use product-discovery), or for
+  writing or trimming living project docs such as READMEs, architecture guides,
+  and runbooks (use write-docs).
 ---
 
 # RFC Design

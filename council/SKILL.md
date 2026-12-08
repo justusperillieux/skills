@@ -2,17 +2,16 @@
 name: council
 description: >-
   Run an independent panel ("council") of 3+ isolated agent sessions — across
-  different model families when available, or one model assigned orthogonal
-  perspective lenses — for adversarial/red-team critique, cross-model review,
-  or multi-round rubric-scored refinement of any artifact (code, UI, UX, docs,
-  RFCs, infra, product ideas, skills, or videos). Use when asked for a
-  multi-agent or multi-model review, independent second/third opinions from
-  separate sessions or distinct lenses, or a scored improvement loop across
-  rounds. Not for single-agent reviews or edits (use the relevant
-  single-domain skill, e.g. diff-review, security-audit, backend-design,
-  cloud-infra, networking, write-docs, write-skill, or refactor-scratch),
-  sequential feature closeout
-  (use review-loop), or automated metric/benchmark-only tuning loops.
+  different model families by default when available, or one model assigned
+  orthogonal perspective lenses — for adversarial/red-team critique,
+  cross-model review, reference-anchored visual rounds, or multi-round
+  rubric-scored refinement of any artifact (code, UI, UX, docs, RFCs, infra,
+  product ideas, skills, or videos). Use when asked for a multi-agent or
+  multi-model review, independent second/third opinions from separate sessions,
+  or a scored improvement loop across rounds. Not for single-agent reviews or
+  edits (use the matching single-domain skill, e.g. diff-review, ui-design,
+  ux-audit, product-discovery, write-docs, or video), sequential feature
+  closeout (use review-loop), or automated metric/benchmark-only tuning loops.
 ---
 
 # Council
@@ -33,8 +32,8 @@ gates, and reviewer perspectives live in the active domain skill's
 
 | Mode | When to use | Rounds | Output |
 |---|---|---|---|
-| **`critique`** | Early ideas, RFCs, skills, diffs, docs, one-shot multi-perspective audits | 1 (optional 2nd after major fixes) | Verified findings + prioritized fixes |
-| **`hill-climb`** | Iteratively raising code, UI, UX, docs, or architecture toward a high bar | Up to cap (default 3) until bar clears or plateaus | Tracked score + reference-gap ledger per round |
+| **`critique`** | Early ideas, RFCs, skills, diffs, docs, one-shot multi-agent audits | 1 (optional 2nd after major fixes) | Verified findings + prioritized fixes |
+| **`hill-climb`** | Iteratively raising code, UI, UX, docs, or architecture toward a high bar | Up to cap (default 3) until bar clears or plateaus (`review-only` runs 1 scored baseline round) | Tracked score + reference-gap ledger per round |
 
 ## Council pack contract
 
@@ -59,14 +58,19 @@ Minimum **3 independent reviewers** so one outlier can be outvoted. Every
 reviewer runs in a **fresh session with zero author history** — never pass your
 own plan, rationale, or excuses.
 
-1. **Multi-model panel *(preferred)*:** Dispatch 3+ reviewers across different
-   model families (e.g., Claude, Gemini, GPT) when the harness supports
-   multi-provider delegation and the user permits it.
-2. **Single-model + orthogonal perspectives:** Spawn 3+ isolated sessions of
-   the available model, assigning each seat **one distinct perspective lens**
-   from the domain skill's `Council pack` (never 3 identical prompts on one
-   model).
-3. **No multi-session support *(fallback)*:** If the harness cannot spawn
+1. **Multi-model panel *(default when cross-provider delegation is
+   available)*:** Discover available providers/models first, then dispatch 3+
+   reviewers across **different model families** (e.g., Claude + OpenAI/Codex +
+   Gemini), pairing each seat with a distinct perspective lens from the domain
+   skill's `Council pack` (or scoring the full rubric identically in
+   `hill-climb` mode).
+2. **Quota/availability fallback:** If one provider is out of usage/quota,
+   disabled, or fails repeatedly, swap in another available model family first
+   so diversity stays maximized; if fewer than 3 families are available, fill
+   remaining seats with isolated sessions of an available model on distinct
+   orthogonal perspective lenses (never drop below 3 seats, and never run 3
+   identical prompts on one model).
+3. **No multi-session support *(hard fallback)*:** If the harness cannot spawn
    isolated sessions, **stop and inform the user** (or emit the frozen brief +
    per-seat prompts for separate CLI/chat sessions). Never roleplay multiple
    reviewers inside a single context window.
@@ -79,7 +83,10 @@ file/rule partitions (e.g., one seat reading only frontmatter) belong in
 
 If a reviewer errors, times out, or omits required scores, record `no score` or
 rerun it — never fabricate or interpolate a score. If a model hits quota
-mid-series, swap in another seat and start a separate trend line for it.
+mid-series, swap in another seat and start a separate trend line for it
+(compute round-to-round plateau deltas only across comparable seats present in
+both rounds, requiring a quorum of ≥ 2 comparable seats or ≥ 3 valid scored
+seats to declare a pass).
 
 ## Workflow
 
@@ -90,21 +97,32 @@ mid-series, swap in another seat and start a separate trend line for it.
   brief (artifact, 3–6 rubric criteria, and 3 orthogonal perspectives).
 - Confirm or set defaults before Round 1:
   - **Action mode:** `fix` (default) vs. `review-only` (report verified
-    findings without editing).
+    findings without editing; in `hill-climb`, produces a single scored
+    baseline).
   - **Council mode:** `critique` vs. `hill-climb`.
-  - **Stopping parameters *(hill-climb)*:** target bar (e.g., gap `≥ -0.5` vs.
-    best reference and zero verified high findings), round cap (default `3`),
-    and plateau threshold (default `< 0.25` gap gain across two consecutive
-    rounds).
+  - **Stopping parameters *(hill-climb)*:**
+    - *Anchored (with frozen reference):* target bar (default: median gap
+      `≥ -0.5` vs. best reference and zero verified high findings across valid
+      seats), round cap (default `3`), plateau threshold (default `< 0.25` gap
+      gain across two consecutive comparable rounds).
+    - *Unanchored (`none`):* explicit raw-score target bar (default: median
+      Overall `≥ 8.5` and zero verified high findings) and raw-score plateau
+      threshold (`< 0.25` median gain across two consecutive comparable rounds),
+      noting in the ledger that raw scores include drift.
 
 ### 1. Freeze the artifact & run objective gates
 
 - Pin the exact input every reviewer inspects (commit SHA, diff, captured
-  screenshots, bundled files, or frozen doc revision).
+  screenshots, bundled files, or frozen doc revision). If the core artifact
+  itself cannot be produced, stop and report the blocker.
 - Run every objective gate defined by the domain skill (build, tests, lint,
-  type-check, domain validators). **A red gate blocks the round** — fix
-  objective failures first so reviewers do not spend the round reporting what
-  automated checks already caught.
+  type-check, domain validators).
+  - **`fix` mode:** a required red gate blocks the round — fix objective
+    failures first so reviewers do not spend the round reporting what tools
+    already caught.
+  - **`review-only` mode:** do not mutate files to clear a red or unavailable
+    gate; record each failed or unrun gate and its coverage impact in the brief
+    and proceed with the read-only review.
 
 ### 2. Establish the brief *(and frozen reference for `hill-climb`)*
 
@@ -163,12 +181,14 @@ skill directory (never edit the installed template in place, and do not commit
 temporary council logs unless requested) and log the round.
 
 **Stop when any of these holds:**
-- `review-only`: Round 1 findings are verified and presented.
+- `review-only`: Round 1 findings (and baseline scores, if `hill-climb`) are
+  verified and presented.
 - `critique` (fix mode): verified findings are fixed and gates pass (run a
   second round only if fixes were architectural/major or the user asked for a
   re-check).
-- `hill-climb`: target clears the stated bar, round cap is reached, or two
-  consecutive rounds stay below the plateau threshold.
+- `hill-climb` (fix mode): target clears the stated bar across a valid seat
+  quorum, round cap is reached, or two consecutive comparable rounds stay below
+  the plateau threshold.
 
 Report transparently: panel seats (models + lenses), score/gap trend (if
 scored), verified changes applied, rejected claims with reasons, and any open
