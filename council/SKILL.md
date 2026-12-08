@@ -12,8 +12,8 @@ description: >-
   or a scored improvement loop across rounds (load the matching lang-* skill
   as a language overlay when reviewing code). Not for single-agent reviews or
   edits (use the matching single-domain skill, e.g. diff-review, red-team,
-  ui-design, ux-audit, product-discovery, prioritize-ice, write-docs, or
-  video), sequential feature closeout (use review-loop), or automated metric/benchmark-only tuning loops
+  ui-design, ux-audit, product-discovery, prioritize-ice, suggest-skill,
+  write-docs, or video), sequential feature closeout (use review-loop), or automated metric/benchmark-only tuning loops
   (use auto-research).
 ---
 
