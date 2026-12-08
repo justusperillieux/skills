@@ -13,8 +13,9 @@ description: >-
   Kubernetes NetworkPolicies/Ingress/Gateway API/CNI, or connectivity debugging
   (use networking — even when defined in Terraform or K8s manifests), dedicated
   security/threat-model audits or IAM/RBAC/container vulnerability hardening
-  (use security-audit), pre-code architecture specs (use rfc-design), or
-  application code hygiene (use diff-review).
+  (use security-audit), CI workflow YAML and release automation (use
+  ci-pipelines), pre-code architecture specs (use rfc-design), or application
+  code hygiene (use diff-review).
 ---
 
 # Cloud Infra & Kubernetes Fleets

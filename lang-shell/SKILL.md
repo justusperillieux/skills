@@ -7,8 +7,9 @@ description: >-
   editing, or reviewing shell scripts, CI shell steps, or Makefile recipes, or
   as a language overlay during diff-review, review-loop, or council passes.
   Language overlay: for bug investigations (debug-root-cause), closeout loops
-  (review-loop), CLI UX contracts (sdk-cli-design), or Terraform/K8s infra ops
-  (infra-design), lead with that skill and load this alongside.
+  (review-loop), CI/CD workflows (ci-pipelines), CLI UX contracts
+  (sdk-cli-design), or Terraform/K8s infra ops (infra-design), lead with that
+  skill and load this alongside.
 ---
 
 # Shell Scripting Best Practices & Footguns
