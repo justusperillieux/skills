@@ -9,8 +9,9 @@ description: >-
   syntax), or diagnosing timeouts, DNS/TLS errors, or unreachable services. For
   multi-agent or combined network + security reviews, start with council. Not
   for non-network Terraform/K8s workload, state, or fleet rollouts
-  (infra-design), app security/threat modeling or security PR reviews
-  (security-audit), pre-code RFCs (rfc-design), code hygiene diffs
+  (infra-design), active outage coordination (incident-response; load this
+  alongside for network diagnosis), app security/threat modeling or security
+  PR reviews (security-audit), pre-code RFCs (rfc-design), code hygiene diffs
   (diff-review), or non-network app bugs (debug-root-cause).
 ---
 

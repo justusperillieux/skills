@@ -7,11 +7,12 @@ description: >-
   and migration-related EXPLAIN query/index plans. Use when modifying tables,
   columns, constraints, or indexes on a live or shared database, planning a
   live backfill or schema refactor, or verifying query plans for a migration or
-  known slow query. For multi-agent / separate-session migration reviews, start
-  with council instead. Not for greenfield data modeling with no deployed data
-  (backend-design), written cross-team RFCs (lead with rfc-design), open-ended
-  benchmark latency tuning (auto-research), non-schema app regressions
-  (debug-root-cause), general code hygiene (diff-review), or infra provisioning
+  known slow query. If a migration is causing a live outage right now, start
+  with incident-response and use this skill for the lock-safe rewrite. For
+  multi-agent migration reviews, start with council. Not for greenfield data
+  modeling with no deployed data (backend-design), written migration RFCs
+  (rfc-design), open-ended latency tuning (auto-research), non-schema app bugs
+  (debug-root-cause), code hygiene (diff-review), or infra provisioning
   (infra-design).
 ---
 
