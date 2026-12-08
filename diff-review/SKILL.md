@@ -8,9 +8,10 @@ description: >-
   lang-* overlays for touched languages). For full closeout on your own change,
   use review-loop; for multi-agent panels, start with council. Not for bug
   hunting/debugging (debug-root-cause), security/threat-model PR reviews
-  (security-audit), whole-service design (backend-design), test-suite overhauls
-  (test-strategy), Terraform/K8s state or rollout audits (infra-design; pair
-  with lang-terraform-helm for .tf/Helm template diffs), or network/TLS configs
+  (security-audit), whole-service design (backend-design), migration lock
+  safety (data-migrations), test-suite overhauls (test-strategy),
+  Terraform/K8s state or rollout audits (infra-design; pair with
+  lang-terraform-helm for .tf/Helm template diffs), or network/TLS configs
   (networking).
 ---
 

@@ -9,9 +9,10 @@ description: >-
   implementation (if the change is mainly a UX flow redesign, run ux-audit
   first and use its findings as the problem framing here). For multi-model or
   multi-perspective design critique, start with council instead. Do not use for
-  open-ended product ideation/market research (use product-discovery), or for
-  writing or trimming living project docs such as READMEs, architecture guides,
-  and runbooks (use write-docs).
+  open-ended product ideation/market research (use product-discovery), SQL
+  schema migration/backfill mechanics (use data-migrations; load it alongside
+  for DDL sections in a migration RFC), or writing or trimming living project
+  docs such as READMEs, architecture guides, and runbooks (use write-docs).
 ---
 
 # RFC Design

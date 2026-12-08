@@ -10,9 +10,9 @@ description: >-
   audits, start with council. Not for single-pass diff hygiene (diff-review),
   security/threat hardening (security-audit), executing known refactors
   (refactor-scratch), CLI/SDK surfaces (sdk-cli-design), test-suite overhauls
-  (test-strategy), pre-code RFCs (rfc-design), Terraform/K8s infra
-  (infra-design), networking/TLS (networking), or benchmark tuning
-  (auto-research).
+  (test-strategy), pre-code RFCs (rfc-design), live schema migrations
+  (data-migrations), Terraform/K8s infra (infra-design), networking/TLS
+  (networking), or benchmark tuning (auto-research).
 ---
 
 # Backend Design
