@@ -48,6 +48,7 @@ orthogonal reviewer perspectives) so they work standalone and composed with
 | Skill | What it does |
 |-------|--------------|
 | [`product-discovery`](./product-discovery) | Frame product problems, research substitutes, map riskiest assumptions, and size validation experiments. |
+| [`prioritize-ice`](./prioritize-ice) | Rank backlogs, roadmaps, and initiatives with calibrated, evidence-backed ICE scoring. |
 | [`ux-audit`](./ux-audit) | Audit and improve user flows, IA, onboarding, empty/loading/error states, and WCAG accessibility. |
 | [`ui-design`](./ui-design) | Audit, style, and polish web/app UI visual craft with Playwright captures and overflow checks. |
 | [`video`](./video) | Make motion-graphics videos in code (Remotion) with cue-locked audio, human timing, and verified claims. |

@@ -6,11 +6,13 @@ description: >-
   lightweight validation experiments before writing an RFC or code. Use when
   brainstorming features, evaluating whether a product idea is worth building,
   synthesizing user feedback or support tickets into opportunities, comparing
-  competitor gaps, or prioritizing a roadmap. For multi-agent /
-  separate-session product critique panels, start with council instead. Do not
-  use for technical engineering specs/architecture (use rfc-design), usability
-  audits of a named UI flow (use ux-audit), visual styling polish (use
-  ui-design), or video concepts and storyboards (use video).
+  competitor gaps, or deciding which opportunities are worth pursuing. For
+  multi-agent / separate-session product critique panels, start with council
+  instead. Do not use for scoring or ranking an existing backlog or roadmap
+  list (use prioritize-ice), technical engineering specs/architecture (use
+  rfc-design), usability audits of a named UI flow (use ux-audit), visual
+  styling polish (use ui-design), or video concepts and storyboards (use
+  video).
 ---
 
 # Product Discovery
