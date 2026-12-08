@@ -79,15 +79,20 @@ section inside the skill directory.
 
 ## Install
 
-- **Claude Code / symlink-based agents** discover one skill per
-  `<skills-dir>/<name>/SKILL.md`. Run [`scripts/install`](scripts/install) after
-  cloning and after pulling updates:
+- **Symlink-based agents (Claude Code, Codex, Antigravity, `~/.agents`)**
+  discover one skill per `<skills-dir>/<name>/SKILL.md`. Run
+  [`scripts/install`](scripts/install) after cloning and after pulling updates:
 
   ```sh
-  scripts/install                                  # ~/.claude/skills (default)
-  scripts/install ~/.claude/skills ~/.agents/skills
+  scripts/install                                  # auto-detect existing agent dirs
   scripts/install --dry-run                        # preview without changes
+  scripts/install ~/.claude/skills ~/.agents/skills
   ```
+
+  With no arguments (and no `SKILLS_DIR` override), it automatically links into
+  every detected agent home (`~/.claude/skills`, `~/.codex/skills`,
+  `~/.agents/skills`, `~/.gemini/config/skills`), falling back to
+  `~/.claude/skills` if none exist yet.
 
 - **Directory-based agents** (e.g. OpenCode) can point their skill search paths
   directly at this repository root once.
