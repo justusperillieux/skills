@@ -33,12 +33,14 @@ orthogonal reviewer perspectives) so they work standalone and composed with
 | [`security-audit`](./security-audit) | Threat-model and audit code, APIs, auth flows, and CI for exploitable vulnerabilities. |
 | [`fork-patch-queue`](./fork-patch-queue) | Maintain upstream forks with GNU `quilt` patch series so upstream stays cleanly pullable. |
 
-### Infrastructure & Networking
+### Infrastructure, Networking & Operations
 
 | Skill | What it does |
 |-------|--------------|
 | [`infra-design`](./infra-design) | Design, edit, or audit Terraform/OpenTofu stacks and Kubernetes/fleet IaC with plan-first safety. |
 | [`networking`](./networking) | Design, configure, audit, or debug cloud, host, and Kubernetes networking — routing, DNS, TLS, load balancing, and policies. |
+| [`ci-pipelines`](./ci-pipelines) | Design, harden, speed up, or audit CI/CD workflows (GitHub Actions, GitLab CI, Buildkite), pinning, caching, and releases. |
+| [`observability`](./observability) | Design, instrument, or audit SLIs/SLOs, structured logs, Prometheus/OTel metrics & traces, cardinality, and alerting. |
 
 ### Product, Design, Media & Research
 

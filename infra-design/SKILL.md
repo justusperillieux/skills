@@ -1,20 +1,18 @@
 ---
 name: infra-design
 description: >-
-  Design, edit, or audit cloud infrastructure and Kubernetes fleet IaC —
-  Terraform/OpenTofu state and blast-radius isolation, multi-cluster GitOps
-  overlays, Helm/Kustomize rollouts, workload resilience, drift control, and
-  cost/quota hygiene. Use for Terraform/OpenTofu stacks, Kubernetes manifests,
-  fleet rollouts, or non-network infra/rollout failure triage (load
-  lang-terraform-helm alongside for HCL/Helm template syntax and authoring
-  footguns). For multi-model, multi-perspective, or combined infra + security
-  reviews, start with council.
-  Do not use for network topology, CIDR/DNS/TLS, firewall/routing rules,
-  Kubernetes NetworkPolicies/Ingress/Gateway API/CNI, or connectivity debugging
-  (use networking — even when defined in Terraform or K8s manifests), dedicated
-  security/threat-model audits or IAM/RBAC/container vulnerability hardening
-  (use security-audit), pre-code architecture specs (use rfc-design), or
-  application code hygiene (use diff-review).
+  Design, edit, or audit cloud/fleet infrastructure and Kubernetes IaC —
+  Terraform/OpenTofu state & blast-radius isolation, GitOps overlays,
+  Helm/Kustomize rollouts, workload resilience, drift control, and cost/quota
+  hygiene. Use for Terraform/OpenTofu stacks, K8s manifests, fleet rollouts, or
+  non-network rollout triage (pair with lang-terraform-helm for HCL/Helm
+  syntax). For multi-agent or combined infra + security reviews, start with
+  council. Not for network topology, CIDRs/DNS/TLS, firewalls/routes, K8s
+  NetworkPolicies/Ingress/Gateway/CNI, or connectivity debugging (networking —
+  even in Terraform/K8s), security/IAM/container hardening (security-audit), CI
+  workflows/releases (ci-pipelines), alert rules/dashboards/SLOs even as
+  Helm/CRDs (observability), pre-code RFCs (rfc-design), or app code hygiene
+  (diff-review).
 ---
 
 # Cloud Infra & Kubernetes Fleets

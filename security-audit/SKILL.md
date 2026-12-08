@@ -2,17 +2,16 @@
 name: security-audit
 description: >-
   Threat-model and audit code, PR diffs, APIs, auth flows, IAM/RBAC,
-  container/IaC security configs, or CI workflows for exploitable security
-  vulnerabilities — trust boundaries, auth/authz & tenant isolation, injection,
-  secrets hygiene, SSRF/path traversal, unsafe deserialization, sensitive data
-  exposure, and supply-chain posture. Use when asked for a security review,
-  security-focused PR check, threat model, pre-launch security check, or
-  security/IAM/container hardening audit. For multi-model, multi-perspective,
-  or combined security + architecture/infra reviews, start with council
-  instead. Do not use for general code hygiene audits (use diff-review),
-  non-security backend design reviews (use backend-design), non-security
-  Terraform/Kubernetes infra or rollout audits (use infra-design), or network
-  topology/routing/connectivity debugging (use networking).
+  container/IaC security configs, or CI workflows (as part of a broader threat
+  model) for exploitable vulnerabilities — trust boundaries, auth/authz &
+  tenant isolation, injection, secrets hygiene, SSRF/path traversal, unsafe
+  deserialization, data exposure, and supply-chain posture. Use for security
+  reviews, security PR checks, threat models, pre-launch checks, or
+  security/IAM/container hardening. For multi-agent or combined security +
+  architecture/infra reviews, start with council. Not for code hygiene
+  (diff-review), backend design (backend-design), non-security Terraform/K8s
+  rollouts (infra-design), CI workflow permissions/pinning/injection hardening
+  alone (ci-pipelines), or network topology/debugging (networking).
 ---
 
 # Security Audit
