@@ -9,8 +9,10 @@ description: >-
   failed. For multi-model or multi-perspective investigation of hard/heisenbug
   failures, start with council instead. Do not use for code hygiene reviews
   (use diff-review), structural refactors without a defect (use
-  refactor-scratch), or systemic test-suite redesign, coverage planning, and
-  brittle/slow suite overhauls (use test-strategy).
+  refactor-scratch), systemic test-suite redesign, coverage planning, and
+  brittle/slow suite overhauls (use test-strategy), network connectivity, DNS,
+  TLS, routing, or unreachable-service debugging (use networking), or
+  non-network Terraform/Kubernetes rollout triage (use cloud-infra).
 ---
 
 # Debug Root Cause

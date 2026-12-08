@@ -10,7 +10,8 @@ description: >-
   separate sessions or distinct lenses, or a scored improvement loop across
   rounds. Not for single-agent reviews or edits (use the relevant
   single-domain skill, e.g. diff-review, security-audit, backend-design,
-  write-docs, write-skill, or refactor-scratch), sequential feature closeout
+  cloud-infra, networking, write-docs, write-skill, or refactor-scratch),
+  sequential feature closeout
   (use review-loop), or automated metric/benchmark-only tuning loops.
 ---
 

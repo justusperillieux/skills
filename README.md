@@ -24,6 +24,8 @@ with [`council`](./council) across multiple models or isolated sessions.
 | [`sdk-cli-design`](./sdk-cli-design) | Design or audit developer-facing CLIs and SDKs for ergonomics, automation, and stability. |
 | [`security-audit`](./security-audit) | Threat-model and audit code, APIs, auth flows, and CI for exploitable vulnerabilities. |
 | [`fork-patch-queue`](./fork-patch-queue) | Maintain upstream forks with GNU `quilt` patch series so upstream stays cleanly pullable. |
+| [`cloud-infra`](./cloud-infra) | Design, edit, or audit Terraform/OpenTofu stacks and Kubernetes/fleet IaC with plan-first safety. |
+| [`networking`](./networking) | Design, configure, audit, or debug cloud, host, and Kubernetes networking — routing, DNS, TLS, load balancing, and policies. |
 
 Each skill is a self-contained top-level directory with a `SKILL.md` entry point
 plus any `references/`, `scripts/`, or `templates/` it needs. Skills adapted

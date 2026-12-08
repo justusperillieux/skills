@@ -11,7 +11,9 @@ description: >-
   Do not use for bug hunting or behavioral debugging (use debug-root-cause),
   dedicated security/threat-model reviews including security-focused PR reviews
   (use security-audit), whole-service architecture reviews (use
-  backend-design), or test-suite strategy/overhauls (use test-strategy).
+  backend-design), test-suite strategy/overhauls (use test-strategy),
+  Terraform/Kubernetes/Helm infrastructure audits (use cloud-infra), or
+  network/firewall/DNS/TLS config reviews (use networking).
 ---
 
 # Diff Review

@@ -11,7 +11,9 @@ description: >-
   for vulnerability/threat-model security hardening, use security-audit; for
   structural execution of known refactors, use refactor-scratch; for client
   SDK/CLI surfaces, use sdk-cli-design; for test-suite overhauls, use
-  test-strategy; for a pre-code design doc, use rfc-design.
+  test-strategy; for a pre-code design doc, use rfc-design; for
+  Terraform/Kubernetes infra and rollouts, use cloud-infra; for network
+  topology, TLS, or connectivity, use networking.
 ---
 
 # Backend Design

@@ -4,10 +4,11 @@ description: >-
   Sequential closeout loop on your own finished substantive change — runs
   refactor-scratch (shape), diff-review (diff hygiene), and write-docs (docs),
   plus an optional council pass for high-stakes changes, iterating until a full
-  pass adds nothing. Use after implementing a feature or slice and before
+  pass adds nothing. Use after implementing a code feature or slice and before
   committing, opening a PR, or calling your work done; or when asked for a
   final cleanup-and-document pass or to "review everything in this change." For
-  a read-only review of someone else's PR or a targeted single-pass hygiene
+  infra- or network-only changes, use cloud-infra or networking; for a
+  read-only review of someone else's PR or a targeted single-pass hygiene
   check without refactoring/docs, use diff-review; for bug hunting or
   debugging, use debug-root-cause; for rubric-scored multi-agent hill-climbing,
   use council.

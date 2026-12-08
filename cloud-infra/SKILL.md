@@ -1,0 +1,140 @@
+---
+name: cloud-infra
+description: >-
+  Design, edit, or audit cloud infrastructure and Kubernetes fleet IaC —
+  Terraform/OpenTofu state and blast-radius isolation, multi-cluster GitOps
+  overlays, Helm/Kustomize rollouts, workload resilience, drift control, and
+  cost/quota hygiene. Use for Terraform/OpenTofu stacks, Kubernetes manifests,
+  fleet rollouts, or non-network infra/rollout failure triage. For multi-model,
+  multi-perspective, or combined infra + security reviews, start with council.
+  Do not use for network topology, CIDR/DNS/TLS, firewall/routing rules,
+  Kubernetes NetworkPolicies/Ingress/Gateway API/CNI, or connectivity debugging
+  (use networking — even when defined in Terraform or K8s manifests), dedicated
+  security/threat-model audits or IAM/RBAC/container vulnerability hardening
+  (use security-audit), pre-code architecture specs (use rfc-design), or
+  application code hygiene (use diff-review).
+---
+
+# Cloud Infra & Kubernetes Fleets
+
+Infrastructure changes carry irreversible blast radius: one careless replace in
+a plan or one broken fleet overlay can wipe stateful data, drop traffic across
+clusters, or deadlock reconciliation. Treat every change as **plan-first,
+context-verified, small-blast-radius, and rollback-ready**.
+
+## Mode & hard safety gate
+
+- **Design / edit:** follow Steps 1–5; stop before any live mutation to review
+  rendered plans/diffs with the user.
+- **Audit-only:** evaluate IaC, manifests, and rollout pipelines against the
+  rules below without editing; return ranked findings (`file:line` or live
+  resource ID), blast radius, and concrete fixes.
+- **Hard safety gate:** never execute live-mutating commands (`terraform`/`tofu`
+  `apply`/`destroy`/`state`, `kubectl` `apply`/`delete`/`patch`/`replace`/
+  `scale`/`rollout`/`cordon`/`drain`/`taint`, `helm` `install`/`upgrade`/
+  `uninstall`/`rollback`, `argocd app sync`, `flux reconcile`) against live or
+  shared environments without verifying active target context, presenting the
+  exact redacted plan/diff + rollback plan, and getting explicit user approval.
+
+## High-Signal Infrastructure Rules
+
+1. **Isolate state and guard stateful resources.** Split Terraform/OpenTofu
+   state by environment, region, and change cadence (foundation separate from
+   clusters and workloads) on encrypted, locked remote backends. Set
+   `prevent_destroy` on stateful resources — and remember **deleting the HCL
+   block bypasses `prevent_destroy`**, so review every `destroy`/`replace` in
+   the plan.
+2. **Refactor state without destroy-and-recreate.** Prefer `for_each` over
+   `count` for collections whose members can be removed (shifting `count`
+   indexes triggers cascading destroys). Use declarative `moved`, `import`
+   (Terraform ≥ 1.5 / OpenTofu ≥ 1.6), and `removed` (≥ 1.7) blocks; on older
+   pinned toolchains, back up state before explicitly approved `state mv/rm`.
+3. **Pin every dependency and separate fleet overlays.** Lock Terraform/OpenTofu
+   versions, `.terraform.lock.hcl`, Helm chart versions, and container image
+   digests/immutable tags. Keep shared add-ons in reusable components/modules
+   and per-cluster differences in thin overlays/values. Note that `helm upgrade`
+   does **not** automatically update `crds/` — plan CRD upgrades explicitly.
+4. **Prevent Kubernetes rollout and drain deadlocks.**
+   - Size `PodDisruptionBudget` safely (`minAvailable: 1` on a 1-replica
+     Deployment or `maxUnavailable: 0` deadlocks node drains and upgrades).
+   - Never couple liveness probes to downstream dependencies (causes cascading
+     restart storms); use startup + readiness probes for slow boot and traffic
+     gating.
+   - Set CPU/memory requests (and GPU/node selectors/tolerations), topology
+     spread across failure domains, and graceful shutdown (`preStop` sleep +
+     `terminationGracePeriodSeconds` exceeding max in-flight request drain; see
+     [`networking`](../networking/SKILL.md) for LB/proxy drain timers).
+5. **Protect IaC state and GitOps secret boundaries.** Never store plaintext
+   secrets in `.tfvars`, Helm values, or GitOps repos — reference external
+   secret managers. Remember `sensitive = true` hides CLI output only; **values
+   are still stored plaintext in Terraform state and `.tfplan` files**. Defer
+   deep IAM/RBAC/container privilege auditing to
+   [`security-audit`](../security-audit/SKILL.md).
+
+## Workflow
+
+1. **Verify context, scope & blast radius.** Confirm local toolchain matches CI
+   and print active target context before any live-touching command (`terraform
+   workspace show`, `kubectl config current-context`, cloud account/project
+   identity). Identify touched environments, clusters, and stateful resources.
+2. **Validate & render locally first *(redacting secrets in any output)*.**
+   - *Terraform/OpenTofu:* `fmt -check`, `init -backend=false` (offline) or
+     `init -lockfile=readonly` (live backend), `validate`, optional linters
+     (e.g., `tflint` when installed), and `plan -out=tfplan` (note: `plan`
+     acquires remote state locks and refreshes live state). Apply only that
+     exact `tfplan` once approved, then delete `tfplan` immediately.
+   - *Kubernetes / Helm / Kustomize:* render manifests (`helm template` /
+     `kustomize build`), schema-validate (`kubectl apply --dry-run=client -f -`
+     or `kubeconform` when installed), and diff (`kubectl diff` / `helm diff`
+     if the plugin is installed, else `helm template` + `diff -u` against
+     baseline; use `--dry-run=server` when live API access is available).
+3. **Audit risk, state backups & cost.** Inspect every `replace`/`destroy`,
+   PDB/drain safety, CRD changes, quota headroom, and cost surfaces (orphaned
+   LBs, disks, unbounded autoscalers). Before any *intended* destructive
+   stateful change (DB, PVC, KMS, CRD), verify fresh backup/snapshot and
+   `Retain` reclaim policy.
+4. **Present the plan & rollback path.** Report exact resource deltas, target
+   context, rollback steps (git revert + reconciler convergence or restore
+   procedure), and request explicit approval before live mutations.
+5. **Verify convergence *(after approved rollout)*.** Confirm clean post-apply
+   plan / GitOps sync health, ready workloads, and quiet alerts.
+   - **Done when:** *(design/edit)* local validation/renders pass with zero
+     unintended destructive diffs, explicit rollback steps (and offline status
+     noted if live creds were unavailable, or post-apply convergence verified
+     if applied); *(audit-only)* ranked findings (`file:line` or resource ID),
+     blast radius, and concrete fixes are delivered.
+
+## Council pack
+
+Use with [`council`](../council/SKILL.md) to review or hill-climb Terraform
+stacks, Kubernetes fleet repos, or high-blast-radius infra changes.
+
+- **Mode:** `both`
+- **Artifact & gates:** target IaC modules/manifests/overlays plus redacted
+  rendered plan/template diff. Gate: offline `fmt`/`validate`/manifest render
+  pass with zero errors (plus live plan/diff when credentials are available;
+  in `review-only` mode, document pre-existing gate failures in the brief).
+- **Reference & anchor:** *(for `hill-climb`)* compare against the team's
+  cleanest reference stack/component (or `none (unanchored)`). `10` = minimal
+  blast radius, pinned reproducible versions, clean overlays, drain-safe
+  workloads; `7` = works reliably with minor duplication or missing guards;
+  `5` = drift-prone snowflakes or risky plans; `<5` = silent destroys, leaked
+  secrets, or broken reconciliation.
+- **Rubric:** blast-radius & state safety, Kubernetes/workload resilience,
+  module & overlay maintainability, state/secret/IAM hygiene, and
+  rollout/cost operability.
+- **Perspectives:**
+  1. **SRE & Blast-Radius Reviewer** — Hunts hidden destroys/replaces, `count`
+     index shifts, PDB drain deadlocks, liveness probe storms, and unsafe
+     rollbacks.
+  2. **IaC & Fleet Architect** — Evaluates state boundaries, overlay vs.
+     component duplication, lockfile/CRD pinning, and multi-cluster
+     maintainability.
+  3. **Security & Cost Auditor** — Audits state/storage encryption, infra IAM
+     blast radius, plaintext secret leaks into state/manifests, and runaway
+     cost surfaces.
+- **Fix handoffs:** edit IaC/manifests locally with `cloud-infra` (**never**
+  run live `apply`/rollout between council rounds without explicit user
+  approval); hand network configs to [`networking`](../networking/SKILL.md),
+  deep threat models to [`security-audit`](../security-audit/SKILL.md), and
+  pre-commit hygiene to [`diff-review`](../diff-review/SKILL.md).
