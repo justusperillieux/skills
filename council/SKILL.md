@@ -64,9 +64,15 @@ own plan, rationale, or excuses.
 1. **Multi-model panel *(default when cross-provider delegation is
    available)*:** Discover available providers/models first, then dispatch 3+
    reviewers across **different model families** (e.g., Claude + OpenAI/Codex +
-   Gemini), pairing each seat with a distinct perspective lens from the domain
-   skill's `Council pack` (or scoring the full rubric identically in
-   `hill-climb` mode).
+   Gemini), choosing the seat assignment that matches the goal:
+   - **`distinct-lenses` *(default in `critique`)*:** pair each seat with a
+     distinct orthogonal perspective lens from the domain skill's `Council pack`
+     to maximize coverage and reduce duplicate surface findings.
+   - **`shared-rubric` *(default in `hill-climb`, optional in `critique`)*:**
+     give every model family the exact same full rubric/checklist with no lens
+     partition for cross-model consensus voting or directly comparable scores
+     (requires ≥ 3 distinct model families — never run identical prompts on one
+     model).
 2. **Quota/availability fallback:** If one provider is out of usage/quota,
    disabled, or fails repeatedly, swap in another available model family first
    so diversity stays maximized; if fewer than 3 families are available, fill
@@ -108,6 +114,9 @@ seats, stop and report an **incomplete panel** rather than claiming a pass.
     findings without editing; in `hill-climb`, produces a single scored
     baseline).
   - **Council mode:** `critique` vs. `hill-climb`.
+  - **Seat assignment:** `distinct-lenses` (default in `critique`) vs.
+    `shared-rubric` (default in `hill-climb`; opt-in in `critique` for
+    cross-model consensus when ≥ 3 model families are available).
   - **Stopping parameters *(hill-climb)*:**
     - *Anchored (with frozen reference):* target bar (default: median gap
       `≥ -0.5` vs. best reference and zero verified high findings across valid
@@ -150,7 +159,7 @@ across rounds; changing scope or references starts a new series.
 
 Give every seat the exact frozen artifact (plus frozen reference if
 `hill-climb`), the base brief (including its `Output Contract`), the round
-delta, and its assigned perspective lens.
+delta, and its assigned perspective lens (when using `distinct-lenses`).
 
 Keep reviewers **read-only** (via tool scoping where supported, or explicitly
 in the reviewer prompt when the harness lacks read-only scoping). Never share
