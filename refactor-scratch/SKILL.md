@@ -6,7 +6,8 @@ description: >-
   cross-cutting renames of stale or misleading concepts, deleting obsolete
   owners/guards/adapters left by changed scope, collapsing duplicated concepts
   or parallel abstractions, or splitting an overloaded module into cohesive
-  owners. Not for trivial single-symbol renames, splitting oversized/god files
+  owners (pair with matching lang-* overlays for language idioms and layout).
+  Not for trivial single-symbol renames, splitting oversized/god files
   to meet a file-size budget or adding a size ratchet (use keep-files-small),
   backward-compatible public SDK/CLI API evolution (use sdk-cli-design), a
   hygiene audit of a diff or file set (use diff-review), or a full closeout

@@ -1,13 +1,15 @@
 ---
 name: lang-rust
 description: >-
-  Modern Rust and Cargo coding defaults and non-obvious footguns (error
-  handling, async Tokio/mutex & cancellation-safety traps, unsafe invariants,
-  checked casts, and clippy hygiene). Use when writing, editing, or reviewing
-  Rust / Cargo code, or as a language overlay during diff-review, review-loop,
-  or council passes. Language overlay: for bug investigations
-  (debug-root-cause), closeout loops (review-loop), or architecture
-  (backend-design), lead with that skill and load this alongside.
+  Modern Rust and Cargo coding defaults, non-obvious footguns (error handling,
+  async Tokio/mutex & cancellation-safety traps, unsafe invariants, checked
+  casts, clippy hygiene), and crate/module/workspace layout. Use when writing,
+  editing, or reviewing Rust / Cargo code, or as a language overlay during
+  diff-review, review-loop, or council passes. Leads for Rust-specific layout
+  questions (crate/workspace placement, local dependency cycles, module
+  visibility); for bug investigations (debug-root-cause), closeout loops
+  (review-loop), multi-crate restructures (refactor-scratch), or whole-service
+  architecture (backend-design), lead with that skill and load this alongside.
 ---
 
 # Rust Best Practices & Footguns
@@ -19,11 +21,16 @@ matrix, and lint settings first. When used as an overlay during a review or
 
 ## Toolchain & Verification
 
-Use one consistent workspace/member and feature scope (matching CI):
-- **Format & lint:** `cargo fmt --check`,
-  `cargo clippy --workspace --all-targets -- -D warnings` (add repo feature
-  flags such as `--all-features` when CI enables them).
-- **Tests:** `cargo test --workspace` (run `cargo miri test` when editing
+When execution is permitted by the active task or primary skill's action mode,
+run the repository's own CI/Makefile/xtask checks first. When none exist, fall
+back to one consistent workspace/package, target, and feature scope (matching CI
+and repo lint policy):
+- **Format & lint:** `cargo fmt --all --check` for workspace-wide checks (or
+  `cargo fmt -p <package> --check` for package-scoped checks),
+  `cargo clippy <scope-flags> --all-targets -- -D warnings` (omit `-D warnings`
+  if the repo lint policy does not deny warnings; default `<scope-flags>` is
+  `--workspace` plus any CI feature flags).
+- **Tests:** `cargo test <scope-flags>` (run `cargo miri test` when editing
   `unsafe` code if the project's toolchain supports Miri; otherwise note Miri
   as unrun).
 
@@ -54,3 +61,11 @@ Use one consistent workspace/member and feature scope (matching CI):
 5. **Prevent silent drops and `Drop` panics.** Do not discard `#[must_use]`
    results (especially `Result` / channel sends), and never panic inside
    `Drop::drop` (double-panicking aborts the process).
+
+## Crate, Module & Workspace Layout
+
+When creating a new Rust package or workspace, splitting modules or crates,
+resolving cyclic dependencies, or reviewing crate/module visibility layout, read
+[references/package-layout.md](references/package-layout.md). Skip it for
+routine edits inside existing modules or diffs that don't add, move, or
+re-export modules or crates.

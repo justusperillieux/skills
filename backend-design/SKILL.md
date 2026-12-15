@@ -6,7 +6,7 @@ description: >-
   simplicity, readability, edge cases & concurrency, test value, and
   operability. Use to audit maintainability or improve a prototype's
   architecture and reliability for production (pair with matching lang-*
-  overlays for language idioms). For multi-agent or scored multi-round backend
+  overlays for language idioms and layout). For multi-agent or scored multi-round backend
   audits, start with council. Not for single-pass diff hygiene (diff-review),
   security/threat hardening (security-audit), executing known refactors
   (refactor-scratch), CLI/SDK surfaces (sdk-cli-design), test-suite overhauls
