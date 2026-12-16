@@ -52,7 +52,10 @@ needed. Keep the model usable without a particular integration.
    - Within scope, inventory actors, entry points, runtimes and their
      placement, identities, queues, data stores, shared resources, external
      dependencies, administrative and release systems. For infrastructure
-     and virtualization use the [infrastructure prompts](references/infrastructure.md).
+     and virtualization use the [infrastructure layout and prompts](references/infrastructure.md).
+     Draw parallel paths for separate owners and join them at the first
+     resource they actually share. Keep names, positions and role colors
+     consistent when zooming in on a boundary.
    - Trace all material paths end to end, including background work,
      delegation, reads, writes, retries, revocation, reuse and recovery where
      applicable. Label direction, protocol and what crosses each connection

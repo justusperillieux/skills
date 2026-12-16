@@ -19,6 +19,50 @@ port, model the port's owner, destination VM and release on reassignment.
 Likewise, distinguish a shell in the workload from administrative access to
 the host. Cover application authorization separately when requested.
 
+## Show where separate paths meet
+
+Draw from top to bottom. Put the coordinating actor above the work it
+assigns. Place two representative workloads side by side, each directly
+above its own runtime or scoped identity. Draw a shared component once
+where the paths meet, then branch to its dependencies. Keep independent
+resources separate even if they use the same technology. Omit layers the
+system lacks. Use short labels and alignment instead of grouping boxes.
+
+For example, a fictional print shop assigns two orders to separate
+renderers. Both renderers submit sheets to one queue.
+
+```mermaid
+flowchart TD
+    desk["Print desk"] -->|Assign| book["Book order"]
+    desk -->|Assign| poster["Poster order"]
+    book --- pages["Page renderer"]
+    poster --- art["Poster renderer"]
+    pages -->|Submit pages| queue["Shared print queue"]
+    art -->|Submit artwork| queue
+    queue -->|IPP| press["Sheet printer"]
+    queue -->|IPP| plotter["Wide-format printer"]
+    classDef actor fill:#F3ECFF,stroke:#7946AD,color:#452066
+    classDef work fill:#FFF1D6,stroke:#B45C12,color:#693308
+    classDef scoped fill:#E1EEFF,stroke:#2769AD,color:#153C6A
+    classDef shared fill:#DCF6E8,stroke:#21734F,color:#154831
+    class desk actor
+    class book,poster work
+    class pages,art scoped
+    class queue,press,plotter shared
+```
+
+Use purple for outside actors, amber for workloads, blue for scoped
+components and green for shared infrastructure. Keep those roles in the
+boundary views. Label arrows with actions or protocols, use plain lines
+for attachments and reserve two-headed arrows for two-way exchanges.
+Mark prohibited actions with a labeled cross-ended edge (`--x` in
+Mermaid). Explain enforcement separately. Check that readers can trace
+each path without color and that the lanes stay aligned when rendered.
+
+When adapting a private diagram for reusable guidance, keep only the
+visual conventions. Invent an unrelated example from scratch. Leave
+private names, links, topology and operational details in their source.
+
 ## Customer scope and independent controls
 
 - Distinguish the same user on separate runs, different users in one team,
