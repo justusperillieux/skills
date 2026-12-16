@@ -30,7 +30,7 @@ orthogonal reviewer perspectives) so they work standalone and composed with
 | [`backend-design`](./backend-design) | Audit or hill-climb long-term backend architecture, interfaces, edge cases, and operability. |
 | [`data-migrations`](./data-migrations) | Design, write, or audit zero-downtime SQL schema migrations, backfills, and query plans. |
 | [`sdk-cli-design`](./sdk-cli-design) | Design or audit developer-facing CLIs and SDKs for ergonomics, automation, and stability. |
-| [`security-audit`](./security-audit) | Threat-model and audit code, APIs, auth flows, and CI for exploitable vulnerabilities. |
+| [`security-audit`](./security-audit) | Review code, security architecture, and deployment controls with evidence-backed findings. |
 | [`fork-patch-queue`](./fork-patch-queue) | Maintain upstream forks with GNU `quilt` patch series so upstream stays cleanly pullable. |
 
 ### Infrastructure, Networking & Operations

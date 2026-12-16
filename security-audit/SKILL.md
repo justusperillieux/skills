@@ -1,100 +1,100 @@
 ---
 name: security-audit
 description: >-
-  Threat-model and audit code, PR diffs, APIs, auth flows, IAM/RBAC,
-  container/IaC security configs, or CI workflows (as part of a broader threat
-  model) for exploitable vulnerabilities — trust boundaries, auth/authz &
-  tenant isolation, injection, secrets hygiene, SSRF/path traversal, unsafe
-  deserialization, data exposure, and supply-chain posture. Use for security
-  reviews, security PR checks, threat models, pre-launch checks, or
-  security/IAM/container hardening. For multi-agent or combined security +
-  architecture/infra reviews, start with council. Not for code hygiene
-  (diff-review), backend design (backend-design), non-security Terraform/K8s
-  rollouts (infra-design), CI workflow permissions/pinning/injection hardening
-  alone (ci-pipelines), assume-breach attack chains, pre-mortems, or AI
-  prompt-injection/MCP tool-abuse stress tests (red-team), or network
-  topology/debugging (networking).
+  Review code or architecture for evidence-backed security findings, coverage
+  gaps, and fixes. Use for security reviews of PRs, APIs, auth, tenant
+  isolation, VM and host boundaries, containers, cloud IAM, Kubernetes, or IaC,
+  including end-to-end pre-launch reviews. Use threat-modeling to create or
+  review a threat model or security data-flow diagram. Route general PR review
+  to diff-review, service design to backend-design, network design or debugging
+  to networking, rollouts to infra-design, CI-only hardening to ci-pipelines,
+  and assume-breach pre-mortems or AI agent stress tests to red-team.
 ---
 
 # Security Audit
 
-A **read-only, evidence-based** defensive security audit (modify code only when
-explicitly asked to remediate). Report **real, reachable attack paths**, not
-generic compliance checklists or speculative FUD. Every finding must identify
-an attacker entry point, a broken trust boundary, and a concrete impact.
+Review the controls that protect a named asset or privileged action. Ground
+findings in the code, design, and effective deployment available for review.
+Review read-only by default. Make remediation edits when the task calls for them.
 
 ## Workflow
 
-1. **Map trust boundaries & assets.**
-   - Identify untrusted inputs (public HTTP/RPC, webhooks, uploads, CLI args,
-     headers, third-party responses, untrusted PR inputs in CI).
-   - Identify protected assets (credentials, tenant data, billing/admin
-     actions, host filesystem, internal metadata/network endpoints, signing
-     keys).
-2. **Audit high-miss trust-boundary hotspots in scope.**
-   - **Auth & tenant isolation:** missing auth middleware, caller-supplied
-     `actorId`/`tenantId`/`orgId` spoofing, IDOR (child ID not verified against
-     auth-derived parent/tenant), broken JWT/session checks (`alg`, signature,
-     expiry, audience, timing-unsafe secret comparison).
-   - **Execution & parser boundaries:** injection into queries, shells
-     (`shell: true`), templates, HTML, or regex; unsafe deserialization on
-     untrusted payloads.
-   - **Filesystem & egress boundaries:** path traversal / symlink escapes /
-     zip-slip, SSRF into internal networks or cloud metadata endpoints, open
-     redirects.
-   - **Secrets, PII & abuse limits:** hardcoded credentials, secrets/PII leaked
-     into logs/errors/client bundles, missing TLS verification, missing rate or
-     body/query bounds on unauthenticated or costly endpoints.
-   - **CI, supply chain & runtime privilege:** `pull_request_target` with
-     untrusted code + secrets, unpinned third-party actions/images, wildcard
-     IAM/RBAC or unnecessary root/privileged containers.
-3. **Trace exploitability before reporting.**
-   - Verify whether upstream middleware, framework defaults, parameterized
-     queries, or schema validators already neutralize the issue.
-   - Discard theoretical findings with no reachable path; note missing context
-     explicitly if a boundary lives outside the inspected files.
-4. **Report & *(if asked)* remediate.**
-   - Rank findings by severity (`critical` | `high` | `medium` | `low`; map
-     `critical` → `high` if logging into `council`'s 3-level template).
-   - For each finding include: **Location (`file:line`)**, **Attack path &
-     preconditions**, **Impact**, and **Minimal concrete remediation**.
-   - **Done when:** *(audit-only, default)* all in-scope trust boundaries are
-     traced, every reported finding is verified reachable with redacted
-     secrets, and an explicit clear/findings-found verdict is delivered;
-     *(remediation)* every confirmed `critical`/`high` finding is fixed at its
-     trust boundary with a negative security test via
-     [`test-strategy`](../test-strategy/SKILL.md).
-
-## Rules
-
-- **No security theater.** Never recommend broad refactors, extra crypto
-  layers, or noisy lint rules that do not close a verified attack path.
-- **Fail closed.** Auth checks, allowlists, signature verifiers, and permission
-  gates must deny on missing, malformed, or unexpected inputs.
-- **Never expose real secrets in reports.** Redact any discovered credential
-  values while citing exact `file:line` and recommending immediate rotation.
+1. **Pin scope and choose a review.** Record the repository, target revision
+   or working tree, paths, target environments, and any exclusions. For a PR
+   pin its base and head, review the changes from their merge base to head,
+   and inspect relevant surrounding controls. For a design use the supplied
+   revision and identify deployed and proposed pieces.
+   Choose code analysis, architecture review, or comprehensive review in
+   [review modes](references/review-modes.md).
+2. **Start with the security model.** Read applicable `SECURITY.md`, design
+   docs, and the supplied or repository threat model. Check its environment
+   and assumptions against the boundaries affected at the target revision.
+   When the model is missing, incomplete, or stale for the change, sketch
+   the affected actors, assets, boundaries, and control gaps inline. For an
+   architecture or comprehensive review that needs more context, load
+   `threat-modeling` when available. Keep the model or delta in the report.
+   Reuse valid IDs and label new boundaries and testable goals so findings
+   can refer to them. Save a model only for a requested documentation edit.
+   For cloud infrastructure,
+   multi-tenant compute, or virtualization, use the infrastructure prompts
+   in `threat-modeling` if installed. Otherwise summarize the supplied
+   evidence for guest and host isolation, virtual machine monitor privileges,
+   cloud identity scope, cluster admission and network policies, and access
+   to infrastructure plans and state as applicable.
+3. **Verify each candidate against the control.** Follow the input or
+   delegated authority from its origin to the sensitive operation. Check
+   callers, middleware, identities, policy conditions and applicable denies,
+   and the config that determines which path runs. Check for evidence that
+   the control already holds. Use source, rendered config, and tests that
+   exercise the real guard for implementation evidence. Use supplied redacted
+   runtime evidence to establish what is enforced in a deployed environment.
+   Limit execution to local, non-destructive verification of expected controls.
+4. **Report findings and coverage.** For each supported finding give the
+   severity (`critical`, `high`, `medium`, `low`), confidence, evidence
+   (`file:line`, design section, or redacted resource reference), actor and
+   preconditions, failed control, impact and blast radius, minimal fix, and
+   a regression check for the intended behavior. Cite the model's goal and
+   boundary IDs where they apply. Include a CWE when the mapping is clear.
+   For deployment-dependent issues, distinguish design or implementation
+   from observed behavior in each environment. Use the threat model's status
+   labels when available. Otherwise describe what the evidence confirms.
+   Mark deployment `unverified` when target evidence is missing and name
+   the records needed.
+   Rank by impact and realistic exposure. Mark confidence high when direct
+   evidence supports the relevant path and controls, or medium when a named
+   prerequisite bounds a supported finding. Put low-confidence hypotheses and
+   evidence needed under open questions.
+5. **Close out.** State the reviewed scope, priority findings (or no findings
+   in the reviewed evidence), and material coverage gaps. For remediation,
+   fix the affected boundary, run the relevant existing checks or a focused
+   denial or isolation regression test, and record any remaining risk.
 
 ## Council pack
 
-Use with [`council`](../council/SKILL.md) for pre-launch, auth-boundary, or
-high-risk security audits.
+The workflow runs in one session. For a requested independent panel, use
+`council` when installed.
 
-- **Mode:** `critique`
-- **Artifact & gates:** target code, auth/API routes, configs/manifests, and
-  CI workflows (frozen at a commit). Gate: scope and trust boundaries are
-  identified; no live destructive testing against external targets.
-- **Rubric:** exploitability rigor, auth/tenant isolation, injection & boundary
-  safety, secret/data hygiene, and supply-chain/runtime least privilege.
-- **Perspectives:**
-  1. **Attacker / Exploit Hunter** — Traces untrusted inputs end-to-end looking
-     for concrete injection, SSRF, path traversal, deserialization, and bypass
-     chains.
-  2. **Auth & Data-Boundary Auditor** — Checks every route, query, and token
-     flow for missing auth, IDOR/cross-tenant leaks, privilege escalation, and
-     PII/secret exposure in logs or responses.
-  3. **Ops & Supply-Chain Defender** — Audits CI workflows, dependency pinning,
-     container/IAM/RBAC least privilege, rate/resource bounds, and fail-open
-     defaults.
-- **Fix handoffs:** apply verified fixes and add negative regression tests via
-  [`test-strategy`](../test-strategy/SKILL.md); audit the resulting diff with
-  [`diff-review`](../diff-review/SKILL.md).
+- **Mode** `critique` with `review-only` action mode.
+- **Artifact & gates** Freeze the review scope, revision, threat model,
+  and sanitized configuration evidence. Recheck findings against the source
+  or design and deduplicate by failed control before grading the result.
+- **Rubric** Evidence quality, authorization and isolation, effective
+  deployment controls, impact calibration, and remediation fit. In Council's
+  three-level severity field, map critical findings to `high` and retain
+  the critical rating in the finding text.
+- **Perspectives**
+  1. **Code and data flow** traces untrusted data to sensitive operations and
+     checks validation, ownership, and existing guards.
+  2. **Architecture and isolation** checks delegated authority and security
+     goals across service, tenant, guest, and host boundaries.
+  3. **Deployment controls** checks cloud and cluster policy, secrets,
+     dependencies, release integrity, and the state of safeguards.
+- **Fix handoffs** When installed, use `test-strategy` for regression coverage,
+  `infra-design` for IaC changes, and `networking` for network enforcement.
+
+## Provenance
+
+Original workflow informed by Bitwarden's code analysis, architecture review,
+and security review skills. It adds a Council pack and
+boundary checks for infrastructure and virtualization. [Bitwarden security
+engineer skills](https://github.com/bitwarden/ai-plugins/tree/b97e083ab3f6838427ee70739fe8fdc72bbd3e73/plugins/bitwarden-security-engineer/skills)
