@@ -37,9 +37,11 @@ needed. Keep the model usable without a particular integration.
 
 ## Workflow
 
-1. **Establish scope.** Read the supplied architecture, existing model,
-   project guidance and relevant design, implementation and deployment
-   evidence. Record the revision or date, environment and limits of coverage.
+1. **Establish scope.** Identify the layer under review. A full-system map
+   can include adjacent layers for context without giving every product
+   feature its own boundary section. Read the supplied architecture,
+   existing model, project guidance and relevant design, implementation and
+   deployment evidence. Record the date or revision, environment and scope.
    Resolve naming differences and qualify conflicting evidence. Use verified
    technology names in the model. Keep source paths, exact code citations and
    internal identifiers out of the narrative unless requested. Point to
@@ -123,8 +125,8 @@ and **unverified** otherwise. Scope partial observations to their sample,
 release and environment. A successful allowed request does not prove denial.
 Use authorized, sanitized evidence. Redact secrets and customer data.
 
-Check coverage in both directions. Each material flow and shared resource
-must map to a boundary or have an explicit reason it needs no separate check.
+Check coverage in both directions. For each material flow or shared resource
+in scope, identify its boundary or explain why it needs no separate check.
 Each boundary must point back to a component, relationship or lifecycle
 transition on the map. Check that diagrams agree with the text and that each
 boundary has the three explanations, impact by scope and a way to verify the
