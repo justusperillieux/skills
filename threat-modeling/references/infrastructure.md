@@ -3,6 +3,32 @@
 Use the prompts that match the deployed infrastructure. Verify effective
 controls against the environment and version under review.
 
+## Customer scope and independent controls
+
+- Distinguish the same user on separate runs, different users in one team,
+  different teams in one organization, unrelated organizations and the next
+  occupant of reused hardware. Model collaborators, automation and privileged
+  operators separately. A plan tier or capacity reservation alone does not
+  establish physical exclusivity. State which placements are allowed by the
+  customer's agreement and which are verified at runtime.
+- Where placement matters, compare shared capacity, exclusive occupancy and
+  separate node pools. Include active and pending assignments, idle capacity,
+  fallback, maintenance and failover. Name what remains shared even under
+  dedicated placement, such as storage, network fabric and management.
+- Model one failed control at a time. For example, process confinement and
+  the integrity of a shared kernel have different consequences. When a host
+  is untrusted, include all workloads resident during the affected interval,
+  including stopped runs. Bound wider impact using independent evidence
+  from the scheduler, network fabric, storage and destination services.
+  Apply the same reasoning to each other boundary.
+- Use the deployed stack's names. Distinguish containers from the guest OS,
+  a hypervisor process from its host, device assignment from fabric membership,
+  and host filtering from physical network policy. Separate storage mounts
+  from storage administration, object grants from filesystem exports, and
+  artifact delivery from publication and signing. For shared management
+  services identify the managed population and actual consumers separately.
+  Omit layers that do not apply.
+
 ## Multi-tenant job and VM control planes
 
 - Follow a tenant request through ingress, service authorization, job or VM
