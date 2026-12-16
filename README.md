@@ -63,7 +63,7 @@ Compact, high-signal toolchain defaults and non-obvious footguns (no
 | Skill | Focus |
 |-------|-------|
 | [`lang-python`](./lang-python) | `uv`, `ruff`, `ty`/`pyright`, `pytest`, typing, `asyncio`, and subprocess/encoding footguns. |
-| [`lang-go`](./lang-go) | Concurrency, `context`, `net/http`, error wrapping, slice aliasing, `-race` testing, and package layout. |
+| [`lang-go`](./lang-go) | Concurrency, `context`, `net/http`, error wrapping, slice aliasing, `-race` testing, package layout, and dependency choices. |
 | [`lang-typescript`](./lang-typescript) | Strict TS, boundary schema validation, discriminated unions, `fetch`/`AbortSignal`, and ESM. |
 | [`lang-shell`](./lang-shell) | Defensive Bash/POSIX quoting, `set -euo pipefail` traps, GNU/BSD portability, and `shellcheck`. |
 | [`lang-rust`](./lang-rust) | Error boundaries, async Tokio/mutex traps, `unsafe` invariants, checked casts, `clippy`, and crate/workspace layout. |

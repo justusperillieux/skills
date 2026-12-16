@@ -3,13 +3,15 @@ name: lang-go
 description: >-
   Modern Go coding defaults, non-obvious footguns (context propagation,
   goroutine lifecycles, error wrapping, net/http & resource cleanup, slice
-  aliasing, typed-nil interfaces, race detection), and module/package layout.
-  Use when writing, editing, or reviewing Go code, or as a language overlay
-  during diff-review, review-loop, or council passes. Leads for Go-specific
-  layout questions (package placement, local import cycles, internal
-  visibility); for bug investigations (debug-root-cause), closeout loops
-  (review-loop), multi-package restructures (refactor-scratch), or whole-service
-  architecture (backend-design), lead with that skill and load this alongside.
+  aliasing, typed-nil interfaces, race detection), module/package layout, and
+  dependency choices for services, CLIs, and tests.
+  Use when writing, editing, or reviewing Go code, selecting dependencies, or
+  as a language overlay during diff-review, review-loop, or council passes.
+  Leads for Go-specific layout questions (package placement, local import
+  cycles, internal visibility). For bug investigations (debug-root-cause),
+  closeout loops (review-loop), multi-package restructures (refactor-scratch),
+  or whole-service architecture (backend-design), lead with that skill and
+  load this alongside.
 ---
 
 # Go Best Practices & Footguns
@@ -72,3 +74,9 @@ cycles, or reviewing package boundaries, read
 [references/package-layout.md](references/package-layout.md). Skip it for
 routine edits inside existing packages or diffs that don't add, move, or
 re-export packages.
+
+## Dependency Selection
+
+When choosing a Go dependency, read
+[references/package-selection.md](references/package-selection.md) for
+preferred packages and when to use them.
