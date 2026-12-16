@@ -1,8 +1,34 @@
 # Threat model for the system under review
 
-Use the real system name. Replace the illustrative multi-tenant export service
-below with the scoped stack and evidence. Keep the structure for each
-boundary. Omit these authoring instructions from the deliverable.
+## System architecture
+
+```mermaid
+flowchart TD
+    member["Project member"] -->|HTTPS export request| api["Export API"]
+    api -->|Check membership| roles["Project directory"]
+    api -->|Project and job identity| queue["Shared job queue"]
+    queue -->|Queued job or retry| dispatcher["Shared dispatcher"]
+    operator["Service operator"] -->|Manage assignments| dispatcher
+    dispatcher -->|Request job grant| issuer["Identity service"]
+    dispatcher -->|Assign job| worker["Per-job worker"]
+    issuer -->|Short-lived role| worker
+    publisher["Release operator"] -->|Publish| registry["Image registry"]
+    registry -->|Worker image| worker
+    worker -->|Read project data| source["Project dataset"]
+    worker -->|Write result| objects["Shared object store"]
+    admin["Storage administrator"] -->|Manage policy| objects
+    api -->|Read result for member| objects
+```
+
+This example shows the export service from submission through result
+retrieval. The queue, dispatcher, image registry and object store serve
+multiple organizations. Each job has a distinct worker identity. The
+arrows describe requests and data flows. Permission checks follow below.
+
+Replace the example with the most complete supported diagram of the actual
+system. Include scope, review date, environments, evidence limits and any
+detail views here. Use the destination's diagram and table equivalents.
+Remove authoring instructions from the deliverable.
 
 ## Customer impact and scope
 
@@ -13,20 +39,24 @@ Access to a different customer's result or control of the shared job dispatcher
 deserves first review. Unauthorized access to a teammate's private result
 also matters, even within one organization.
 
-State the review date, environments, assumptions and exclusions. Link the
-existing architecture where available. Use a short overview to connect the
-actors, resources and shared dependencies. Distinguish communication from
-permission.
+## Boundaries derived from the architecture
 
-```mermaid
-flowchart TD
-    member["Project member"] --> api["Export API"]
-    api --> queue["Shared job dispatcher"]
-    queue --> worker["Worker for this export"]
-    worker --> objects["Customer object storage"]
-    operator["Service operator"] --> admin["Dispatcher administration"]
-    admin --> queue
-```
+| Mapped relationship | Why authority changes | Boundary to explain |
+| --- | --- | --- |
+| Project member → Export API → Project directory | A person requests an operation on project data. | Project access and result retrieval |
+| Export API → Shared job queue → Shared dispatcher | Work may execute after the original grant changes. | Queued work and retries |
+| Service operator → Shared dispatcher | One role can change assignments across customers. | Dispatcher administration |
+| Shared dispatcher → Per-job worker | A shared scheduler selects a specific job and destination. | Worker assignment |
+| Shared dispatcher → Identity service → Per-job worker | A shared service delegates one job's authority. | Worker identity and expiry |
+| Release operator → Image registry → Per-job worker | Published software can affect many customers. | Release approval and image selection |
+| Per-job worker → Project dataset | The assigned job reads customer inputs. | Dataset access |
+| Per-job worker → Shared object store | A job writes into storage shared with other jobs. | Export results in object storage |
+| Export API → Shared object store | A service reads on behalf of a member. | Project access and result retrieval |
+| Storage administrator → Shared object store | Policy changes can affect every job. | Storage administration |
+
+Use the same names in the diagram, coverage summary and boundary sections.
+For a small system, put the mapped relationship directly in each section.
+Repeat the worked section below for every distinct boundary in scope.
 
 ## Export results in object storage
 
@@ -36,7 +66,7 @@ Sharing a dispatcher gives workers no additional rights.
 
 ```mermaid
 flowchart TD
-    worker["Export worker"] --> check["Object store checks role, key and action"]
+    worker["Per-job worker"] --> check["Shared object store checks role, key and action"]
     check -->|Allow| own["Write assigned result"]
     check --x peer["Overwrite another result"]
     check --x policy["Change bucket policy"]
@@ -52,9 +82,9 @@ flowchart TD
 
 Arrows show permitted flow. A line ending in × marks a prohibited outcome.
 
-**How it is enforced** · The dispatcher issues a short-lived worker identity
-bound to a job. The object store evaluates its write permission against the
-destination key. A separate administrative role controls bucket policy.
+**How it is enforced** · The identity service issues a short-lived role for
+the assigned job. The shared object store evaluates write permission against
+the destination key. A separate storage administrator controls bucket policy.
 
 **Current evidence** · Defined in the example storage policy. A staging
 record shows one authorized write. Denial of writes to other jobs and

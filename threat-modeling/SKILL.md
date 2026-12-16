@@ -4,17 +4,17 @@ description: >-
   Create, update, or review threat models and security boundary diagrams for
   infrastructure, virtualization, APIs, and services. Use for intended access,
   tenant isolation, control enforcement, customer impact, and blast radius
-  across layers. Produces top-down Mermaid diagrams with evidence and failure
-  consequences. Route security findings to security-audit, IaC and rollout
-  design to infra-design, and assume-breach pre-mortems to red-team.
+  across layers. Map the architecture first, then derive security boundaries
+  and failure consequences in the requested format. Route security findings
+  to security-audit, IaC and rollout design to infra-design, and
+  assume-breach pre-mortems to red-team.
 ---
 
 # Threat Modeling
 
-Start with what customers are entitled to control and who can be harmed.
-For every material boundary show the intended access rule, the technical
-control and its evidence, and what changes if it fails. Give shared authority
-and customer impact more weight than the novelty of a failure.
+Start with the fullest architecture diagram the evidence supports. Derive
+security boundaries from that map. For each boundary show who may do what,
+how the stack enforces it, and who can be harmed if it fails.
 
 ## Mode
 
@@ -22,11 +22,18 @@ and customer impact more weight than the novelty of a failure.
   Honor the requested scope, destination and format. When the user names
   specific boundaries, mention adjacent systems only to explain those
   boundaries. Preserve recorded risk decisions and existing references.
-  Link a supplied overview where it lives. Use descriptive names instead
-  of adding numbered IDs.
+  Use descriptive names instead of adding numbered IDs.
 - **Review read-only** when checking a model or supporting an audit. Compare
   scoped claims with the rules below and suggest corrections inline by
   section or existing reference. Skip the full template and leave files intact.
+
+## Format
+
+Keep the same sequence in Markdown, Notion, a document, slides or chat.
+Adapt the template to the requested medium. Use
+Mermaid where supported, native or rendered diagrams elsewhere, and a
+labeled text diagram in plain text. Adapt tables to labeled lists when
+needed. Keep the model usable without a particular integration.
 
 ## Workflow
 
@@ -37,25 +44,35 @@ and customer impact more weight than the novelty of a failure.
    technology names in the model. Keep source paths, exact code citations and
    internal identifiers out of the narrative unless requested. Point to
    sanitized architecture, policy or operational evidence for key claims.
-2. **Define ownership and starting authority.** Identify the customer unit,
-   organization, team or project, user, workload and current assignment as
-   applicable. Include service identities and operators. Describe what each
-   can already do. Separate billing tiers from authorization and contractual
-   isolation guarantees. State assumptions when the customer unit is unclear.
-3. **Trace each material boundary.** Follow real requests, data, delegated
-   authority and resource ownership from entry through release or recovery.
-   Include allowed sharing, revocation, retries, management and software
-   delivery where they change the trust relationship. For infrastructure and
-   virtualization use the [infrastructure prompts](references/infrastructure.md).
-   For APIs follow caller identity, object and action checks, downstream
-   services, storage and asynchronous work. Split controls that can fail
-   independently. Give every layer the same treatment.
-4. **Draw the intended policy.** Lead with a short overview, then a top-down
-   Mermaid flowchart per boundary. Show named actors, the enforcing component
-   or check, allowed resources and prohibited actions. Use labeled edges or
-   distinct arrowheads so meaning survives without color. Avoid grouping
-   boxes and decision questionnaires by default. Keep one clear diagram for
-   a single boundary. Adapt to the user's requested format.
+2. **Map the architecture first.** Make the system diagram the first
+   substantive section. Reuse and reconcile a supplied diagram. If it must
+   stay elsewhere, link it first and draw any missing context alongside it.
+   - Within scope, inventory actors, entry points, runtimes and their
+     placement, identities, queues, data stores, shared resources, external
+     dependencies, administrative and release systems. For infrastructure
+     and virtualization use the [infrastructure prompts](references/infrastructure.md).
+   - Trace all material paths end to end, including background work,
+     delegation, reads, writes, retries, revocation, reuse and recovery where
+     applicable. Label direction, protocol and what crosses each connection
+     where known. Show who owns or shares each resource. Mark assumptions,
+     unknowns and proposed paths. A connection alone proves no permission.
+   - If the map gets dense, keep a connected system view and add detail
+     views with matching names before the boundary analysis. Preserve the
+     links between views. Do not drop shared dependencies to simplify layout.
+3. **Derive boundaries from the map.** Identify the customer unit, personas,
+   starting grants and protected resources. Separate billing tiers from
+   authorization and contractual isolation guarantees. Walk the nodes,
+   flows and shared resources. Look for changes in principal, privilege,
+   ownership, tenant, execution context or lifetime, including handoffs
+   inside one component and between successive occupants. Explain the change
+   that justifies each boundary. Group flows governed by the same decision
+   and split checks that can fail independently. If a new dependency emerges,
+   add it to the architecture before analyzing it.
+4. **Draw the intended policy.** For each material boundary, name the
+   relevant part of the map and draw a top-down diagram of named actors,
+   the enforcement point, allowed resources and prohibited actions. Use
+   labeled edges or distinct arrowheads so meaning survives without color.
+   Avoid grouping boxes and decision questionnaires by default.
 5. **Explain each diagram.**
    - **What it protects** names the resource, permitted actor and action,
      denied actor or operation, and the grant's lifetime or scope.
@@ -85,8 +102,8 @@ and customer impact more weight than the novelty of a failure.
   controls the resource, stays within authorized and paid limits, and
   imposes no harm on others. A platform damaging one customer's data or a
   stranger controlling one workload is a different outcome.
-- For **every boundary and scenario**, use the template's four-column impact
-  table. Separate the current workload, other workloads of the same customer,
+- For **every boundary and scenario**, use the template's four impact
+  labels. Separate the current workload, other workloads of the same customer,
   other customers, and shared infrastructure or management. State which
   dependency extends harm or why it stays contained. For short outputs keep
   the four labels and shorten each entry. Adapt scopes to the system's real
@@ -106,10 +123,13 @@ and **unverified** otherwise. Scope partial observations to their sample,
 release and environment. A successful allowed request does not prove denial.
 Use authorized, sanitized evidence. Redact secrets and customer data.
 
-Check that every allowed and denied outcome in the diagrams agrees with the
-text and that each material boundary has the three explanations, impact by
-scope and a way to verify the control. Render Mermaid when a validator is
-available. For a review, stop when each scoped claim has evidence or a named
+Check coverage in both directions. Each material flow and shared resource
+must map to a boundary or have an explicit reason it needs no separate check.
+Each boundary must point back to a component, relationship or lifecycle
+transition on the map. Check that diagrams agree with the text and that each
+boundary has the three explanations, impact by scope and a way to verify the
+control. Validate diagrams in the delivery format when possible.
+For a review, stop when each scoped claim has evidence or a named
 gap. For a new model without a destination, return a narrow model inline or
 use the repository convention for a repository-wide model, falling back to
 `docs/security/threat-model.md`. Revisit when authority or deployment changes.
@@ -126,8 +146,8 @@ Run in one session by default. For a requested independent panel, use
 - **Rubric** Realistic starting authority, technical accuracy, evidence
   quality, customer consequences and independent containment.
 - **Perspectives**
-  1. **Architecture reviewer** compares named flows and enforcement points
-     with the scoped design and configuration.
+  1. **Architecture reviewer** checks the map against the scoped design and
+     configuration, then checks coverage from map to boundaries and back.
   2. **Isolation reviewer** checks ownership, affected populations and
      independent controls across boundaries.
   3. **Controls reviewer** checks deployment claims, residual risk and
