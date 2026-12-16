@@ -3,6 +3,22 @@
 Use the prompts that match the deployed infrastructure. Verify effective
 controls against the environment and version under review.
 
+## Infrastructure and virtualization scope
+
+When the focus is infrastructure, establish what the tenant already controls
+inside the workload or guest. Start the analysis at the first infrastructure
+decision, such as placement or assignment of a machine identity. Follow the
+paths that can affect another workload, shared capacity or operator authority.
+Include dependencies outside the host, even when an application initiates
+the request.
+
+Keep application features as context unless they change infrastructure
+authority. For example, a published app serving traffic inside the allocated
+guest needs no separate app policy section. If publication allocates a host
+port, model the port's owner, destination VM and release on reassignment.
+Likewise, distinguish a shell in the workload from administrative access to
+the host. Cover application authorization separately when requested.
+
 ## Customer scope and independent controls
 
 - Distinguish the same user on separate runs, different users in one team,
