@@ -109,12 +109,9 @@ The workflow runs in one session. For a requested independent panel, use
 
 ## Provenance
 
-Adapted the model selection and source verification workflow from OpenAI's
-Codex Security `threat-model` skill and its companion reference. This version
-uses ordinary Markdown files and adds an infrastructure checklist and Mermaid
-template. [OpenAI threat-model skill](https://github.com/openai/codex-security/blob/42c465671c5300722abd270dc343bd3152072fd4/plugins/codex-security/skills/threat-model/SKILL.md),
-[OpenAI modeling reference](https://github.com/openai/codex-security/blob/42c465671c5300722abd270dc343bd3152072fd4/plugins/codex-security/references/threat-model.md),
-[Apache-2.0 license](LICENSE)
+OpenAI's [threat-model skill](https://github.com/openai/codex-security/blob/42c465671c5300722abd270dc343bd3152072fd4/plugins/codex-security/skills/threat-model/SKILL.md)
+and [modeling reference](https://github.com/openai/codex-security/blob/42c465671c5300722abd270dc343bd3152072fd4/plugins/codex-security/references/threat-model.md)
+informed how this skill selects a baseline and verifies claims against sources.
 
 The goal and control-status structure draws on Bitwarden's security definitions.
 The deployment assumptions and review priorities follow OpenAI's repository
