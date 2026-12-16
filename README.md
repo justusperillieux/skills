@@ -38,7 +38,7 @@ orthogonal reviewer perspectives) so they work standalone and composed with
 | Skill | What it does |
 |-------|--------------|
 | [`infra-design`](./infra-design) | Design, edit, or audit Terraform/OpenTofu stacks and Kubernetes/fleet IaC with plan-first safety. |
-| [`threat-modeling`](./threat-modeling) | Diagram intended security boundaries, how they are enforced, and customer impact if they fail. |
+| [`threat-modeling`](./threat-modeling) | Map the system architecture, then derive security boundaries, enforcement and customer impact in the requested format. |
 | [`networking`](./networking) | Design, configure, audit, or debug cloud, host, and Kubernetes networking — routing, DNS, TLS, load balancing, and policies. |
 | [`ci-pipelines`](./ci-pipelines) | Design, harden, speed up, or audit CI/CD workflows (GitHub Actions, GitLab CI, Buildkite), pinning, caching, and releases. |
 | [`observability`](./observability) | Design, instrument, or audit SLIs/SLOs, structured logs, Prometheus/OTel metrics & traces, cardinality, and alerting. |
