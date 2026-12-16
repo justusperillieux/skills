@@ -25,12 +25,12 @@ retrieval. The queue, dispatcher, image registry and object store serve
 multiple organizations. Each job has a distinct worker identity. The
 arrows describe requests and data flows. Permission checks follow below.
 
-Replace the example with the most complete supported diagram of the actual
-system. Include scope, review date, environments, evidence limits and any
-detail views here. Use the destination's diagram and table equivalents.
+Replace the fictional example with the most complete supported diagram of
+the actual system. Include detail views here. Use the destination's diagram
+and table equivalents. Drop example features the system does not support.
 Remove authoring instructions from the deliverable.
 
-## Customer impact and scope
+## Customer impact
 
 A customer is an organization. Members can run exports against authorized
 datasets, consume their purchased quota and discard their own results.
@@ -86,9 +86,13 @@ Arrows show permitted flow. A line ending in × marks a prohibited outcome.
 the assigned job. The shared object store evaluates write permission against
 the destination key. A separate storage administrator controls bucket policy.
 
-**Current evidence** · Defined in the example storage policy. A staging
-record shows one authorized write. Denial of writes to other jobs and
-production enforcement remain unverified.
+**Current evidence** · The example storage policy covers writes by the
+assigned worker. One staging record shows an authorized write. Denial of
+writes to other jobs and production enforcement remain unverified.
+
+For this boundary, include the environment, review date or revision,
+sample limits and sanitized evidence links. Keep assumptions, follow-up
+checks, owners and any accepted risk with the control they concern.
 
 **If it fails** · An overly broad write grant could corrupt results used by
 downstream jobs. Independent read and policy permissions may still hold.
@@ -118,9 +122,4 @@ and retire it on completion. Require records of an allowed write during the
 assignment and a denied write after expiry. Previously copied results may
 still circulate. Record the responsible owner and any accepted risk if known.
 
-## Evidence and follow-up
-
-Repeat the boundary section for the remaining material controls before
-this closing section. Summarize the highest-impact unresolved assumptions,
-the evidence needed to decide them and who can provide it. Keep evidence
-links concise and sanitized. Preserve recorded decisions and their scope.
+Repeat this section for each remaining boundary.

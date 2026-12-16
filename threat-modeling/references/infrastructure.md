@@ -108,6 +108,21 @@ private names, links, topology and operational details in their source.
   which tenants share the failure domain. Verify how disk, device, cache, and
   network state are cleared before a host is reassigned.
 
+## Network segmentation
+
+Draw intended reachability alongside the architecture. For each allowed
+flow, give the source identity, destination, direction, service or protocol,
+enforcement point and lifetime. Show which paths should be denied by
+default. Cover local peers, routed traffic, external access, storage,
+control and administration where present. Separate the right to connect
+from permission to act.
+
+Distinguish security groups, host filters, network firewalls and service
+policies by what they actually cover. For each segment, identify what
+still enforces isolation if the source loses integrity. Include rule
+ownership, effective membership, expiry and address reuse. Label proposed
+controls explicitly and keep deployment evidence with each boundary.
+
 ## Virtualization and host isolation
 
 - Read the deployed hypervisor's threat model and security guidance. Establish
