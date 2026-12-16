@@ -6,9 +6,9 @@ description: >-
   Helm/Kustomize rollouts, workload resilience, drift control, and cost/quota
   hygiene. Use for Terraform/OpenTofu stacks, K8s manifests, fleet rollouts, or
   non-network rollout triage (pair with lang-terraform-helm for HCL/Helm
-  syntax). For multi-agent or combined infra + security reviews, start with
-  council. Not for network topology, CIDRs/DNS/TLS, firewalls/routes, K8s
-  NetworkPolicies/Ingress/Gateway/CNI, or connectivity debugging (networking —
+  syntax). Use threat-modeling for trust-boundary models and council for
+  multi-agent panels. Not for network topology, CIDRs/DNS/TLS, firewalls/routes,
+  K8s NetworkPolicies/Ingress/Gateway/CNI, or connectivity debugging (networking —
   even in Terraform/K8s), security/IAM/container hardening (security-audit), CI
   workflows/releases (ci-pipelines), alert rules/dashboards/SLOs even as
   Helm/CRDs (observability), pre-code RFCs (rfc-design), or app code hygiene
@@ -150,6 +150,7 @@ stacks, Kubernetes fleet repos, or high-blast-radius infra changes.
   [`lang-terraform-helm`](../lang-terraform-helm/SKILL.md) for HCL/Helm syntax
   craft; **never** run live `apply`/rollout between council rounds without
   explicit user approval); hand network configs to
-  [`networking`](../networking/SKILL.md), deep threat models to
-  [`security-audit`](../security-audit/SKILL.md), and pre-commit hygiene to
+  [`networking`](../networking/SKILL.md), security findings to
+  [`security-audit`](../security-audit/SKILL.md), trust-boundary models to
+  [`threat-modeling`](../threat-modeling/SKILL.md), and pre-commit hygiene to
   [`diff-review`](../diff-review/SKILL.md).

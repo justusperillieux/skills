@@ -8,10 +8,10 @@ description: >-
   publishing, and release promotion. Use when writing or fixing CI workflows,
   speeding up slow or flaky runner/cache pipelines, hardening workflow
   permissions/pinning/injection, or automating releases (load lang-shell
-  alongside for shell steps). For multi-agent pipeline reviews, start with
-  council. Not for broader security threat modeling (security-audit), flaky
-  test logic (test-strategy for systemic / debug-root-cause for one test), or
-  Terraform/K8s rollouts (infra-design).
+  alongside for shell steps). Use council for multi-agent panels and
+  security-audit for cross-system security reviews. Not for broader threat
+  modeling (threat-modeling), flaky test logic (test-strategy for systemic /
+  debug-root-cause for one test), or Terraform/K8s rollouts (infra-design).
 ---
 
 # CI/CD Pipelines
@@ -51,8 +51,8 @@ tooling**.
      OIDC scope.
    - **Never run untrusted PR code in a privileged job** (e.g., checking out
      untrusted PR `head` inside GHA `pull_request_target` with secrets or write
-     tokens). Hand full exploit-chain threat modeling to
-     [`security-audit`](../security-audit/SKILL.md).
+     tokens). Use [`threat-modeling`](../threat-modeling/SKILL.md) for trust
+     boundaries that span CI and deployed services.
    - **Never interpolate untrusted metadata directly into shell** (e.g., GHA
      `${{ github.event.pull_request.title }}`, head ref, commit/issue text in
      `run:`) — bind via `env:` and double-quote `"$VAR"` (load
@@ -133,6 +133,6 @@ CI/CD and release pipelines.
      YAML, build-once/verify-digest promotion discipline, and stable
      branch-protection check names.
 - **Fix handoffs:** edit workflows with `ci-pipelines` (loading
-  [`lang-shell`](../lang-shell/SKILL.md) for shell steps), hand deep exploit
-  threat modeling to [`security-audit`](../security-audit/SKILL.md), and
+  [`lang-shell`](../lang-shell/SKILL.md) for shell steps), hand security
+  reviews that span systems to [`security-audit`](../security-audit/SKILL.md), and
   cluster rollouts to [`infra-design`](../infra-design/SKILL.md).
