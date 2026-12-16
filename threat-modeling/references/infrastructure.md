@@ -1,0 +1,69 @@
+# Infrastructure Threat Modeling
+
+Use the prompts that match the deployed infrastructure. Verify effective
+controls against the environment and version under review.
+
+## Multi-tenant job and VM control planes
+
+- Follow a tenant request through ingress, service authorization, job or VM
+  scheduling, and the worker or host agent. Locate the check that binds the
+  authenticated tenant to the workload, dataset, image, snapshot, or output at
+  each privileged operation. Include service-to-service calls, retries, and
+  recovery paths that act on stored workload state.
+- Identify which principal can schedule, attach, restore, or delete another
+  resource on behalf of a tenant. Verify effective credential scope in both
+  directions, including what a worker or host agent can read or change in the
+  control plane and whether its authority is limited to its own assignments.
+  Include caches, object storage, logs, and telemetry where they can hold
+  tenant data or delegated authority.
+- Map management and workload ingress and egress independently. Verify which
+  controls restrict access to internal services, metadata, or other tenants.
+  Check where shared compute, storage, and network capacity are bounded and
+  which tenants share the failure domain. Verify how disk, device, cache, and
+  network state are cleared before a host is reassigned.
+
+## Virtualization and host isolation
+
+- Read the deployed hypervisor's threat model and security guidance. Establish
+  what the virtual machine monitor (VMM) trusts and what the host launcher
+  must enforce. Review who can reach management APIs or sockets and how the launcher
+  validates or authorizes configuration submitted on a tenant's behalf.
+- Map guest-facing devices and I/O, host-side backends, and host resources
+  opened for the VM. Check the effective protections for host paths, file
+  descriptors, device passthrough, and DMA isolation. Review the VMM and its
+  backends' process identities, sandbox enforcement modes, and resource limits.
+  Record what isolation depends on the host kernel, firmware, CPU sharing,
+  and device reset or memory clearing before reuse.
+- Trace trust and ownership for VM images, snapshots, restore, and migration.
+  Check artifact provenance and destination constraints, how migration peers
+  are authenticated and protect the state in transit, and how the launcher
+  verifies snapshot ownership and integrity before restore. Include resource
+  and credential cleanup after failures. Compare platform assumptions with
+  the deployed hypervisor version and host configuration.
+
+## Cloud IAM, Terraform, and Kubernetes
+
+- Start with roots of trust and follow cloud org, project or account, cluster,
+  namespace, and workload identities. Compare inherited grants, trust-policy
+  conditions, impersonation, workload identity claims, resource-side policy,
+  and applicable denies. Trace CI plan and apply identities and how their
+  access is bound to the source, workflow, and environment. Check which
+  providers, data sources, and credentials a plan can use and who can see its
+  state and output. [Terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan),
+  [Kubernetes RBAC guidance](https://kubernetes.io/docs/concepts/security/rbac-good-practices/)
+- Verify the effective network policy, IAM, admission policy, and exposure in
+  the target environment. Check what privileged workloads can reach on the
+  node, including node identities, host files, and metadata. Verify that the
+  cluster network plugin implements the relevant `NetworkPolicy` and check
+  the admission mode and failure behavior. Confirm deployment status from
+  supplied evidence.
+  [Kubernetes NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/),
+  [Kubernetes Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/)
+- Cover state and plan artifacts, object storage policies, encryption and
+  secret access, image provenance, and privileged change audit trails. For
+  each material threat identify whether impact is scoped to one workload,
+  tenant, host, environment, or the shared control plane. Link open control
+  gaps to existing owners or tracking items when available.
+
+When installed, use `infra-design` for plan and rollout checks and
+`networking` for connectivity and policy diagnosis.

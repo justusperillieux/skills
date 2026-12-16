@@ -8,9 +8,10 @@ description: >-
   architecture and reliability for production (pair with matching lang-*
   overlays for language idioms and layout). For multi-agent or scored multi-round backend
   audits, start with council. Not for single-pass diff hygiene (diff-review),
-  security/threat hardening (security-audit), executing known refactors
-  (refactor-scratch), CLI/SDK surfaces (sdk-cli-design), test-suite overhauls
-  (test-strategy), pre-code RFCs (rfc-design), live schema migrations
+  security hardening (security-audit), threat models (threat-modeling),
+  known refactors (refactor-scratch), CLI/SDK surfaces (sdk-cli-design),
+  test-suite overhauls (test-strategy), pre-code RFCs (rfc-design),
+  live schema migrations
   (data-migrations), telemetry/SLO/alerting design (observability),
   Terraform/K8s infra (infra-design), networking/TLS (networking), or benchmark
   tuning (auto-research).

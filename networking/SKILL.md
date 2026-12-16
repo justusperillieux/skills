@@ -6,13 +6,13 @@ description: >-
   load balancing, K8s CNI/Services/Ingress/Gateway API/NetworkPolicies, and
   firewalls. Use when designing topology, writing or reviewing network/firewall/
   DNS/TLS/K8s-network configs (pair with lang-terraform-helm for HCL/Helm
-  syntax), or diagnosing timeouts, DNS/TLS errors, or unreachable services. For
-  multi-agent or combined network + security reviews, start with council. Not
-  for non-network Terraform/K8s workload, state, or fleet rollouts
-  (infra-design), active outage coordination (incident-response; load this
-  alongside for network diagnosis), app security/threat modeling or security
-  PR reviews (security-audit), pre-code RFCs (rfc-design), code hygiene diffs
-  (diff-review), or non-network app bugs (debug-root-cause).
+  syntax), or diagnosing timeouts, DNS/TLS errors, or unreachable services.
+  For multi-agent panels start with council. Not for non-network Terraform/K8s
+  workload, state, or fleet rollouts (infra-design), active outage coordination
+  (incident-response; load this alongside for network diagnosis), threat
+  models (threat-modeling), code, IAM, or security architecture audits
+  (security-audit), pre-code RFCs (rfc-design), code hygiene diffs (diff-review),
+  or non-network app bugs (debug-root-cause).
 ---
 
 # Networking
@@ -157,6 +157,6 @@ topologies, firewall/NetworkPolicy sets, or migration cutovers.
      topologies an on-call engineer cannot trace under pressure.
 - **Fix handoffs:** edit network IaC/manifests locally via `networking` and
   [`infra-design`](../infra-design/SKILL.md) (**never** run live network
-  mutations between council rounds without explicit user approval); hand deep
-  threat modeling to [`security-audit`](../security-audit/SKILL.md) and
+  mutations between council rounds without explicit user approval); hand
+  threat models to [`threat-modeling`](../threat-modeling/SKILL.md) and
   pre-commit checks to [`diff-review`](../diff-review/SKILL.md).

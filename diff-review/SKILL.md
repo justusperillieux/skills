@@ -7,8 +7,8 @@ description: >-
   hygiene check when refactoring and doc updates aren't needed (load matching
   lang-* overlays for touched languages). For full closeout on your own change,
   use review-loop; for multi-agent panels, start with council. Not for bug
-  hunting/debugging (debug-root-cause), security/threat-model PR reviews
-  (security-audit), whole-service design (backend-design), migration lock
+  hunting/debugging (debug-root-cause), security PR reviews (security-audit),
+  whole-service design (backend-design), migration lock
   safety (data-migrations), CI workflow diffs (ci-pipelines), test-suite
   overhauls (test-strategy), Terraform/K8s state or rollout audits
   (infra-design; pair with lang-terraform-helm for .tf/Helm template diffs), or

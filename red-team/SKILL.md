@@ -7,10 +7,10 @@ description: >-
   compromise has already happened and building concrete multi-step break
   chains, pre-mortem scenarios, and disarming countermeasures. Use when asked
   to red-team, pre-mortem, adversarially test, or try to break a design, plan,
-  or agent/tool system. For multi-agent / separate-session adversarial panels,
+  or agent/tool system. Use threat-modeling for a standalone threat model or
+  trust-boundary diagram. For multi-agent / separate-session adversarial panels,
   start with council (seats load red-team as the lens playbook). Not for
-  single-surface code, PR, API, or IAM vulnerability audits (security-audit;
-  load alongside when a break chain needs exploit-level code verification), RFC
+  evidence-backed code, PR, architecture, or IAM audits (security-audit), RFC
   completeness/tradeoff reviews (rfc-design), code hygiene (diff-review), or
   active live incidents (incident-response).
 ---
@@ -43,9 +43,11 @@ break chains and the cheapest structural countermeasures that neutralize them.
 
 ## Target Domains & Attack Surfaces
 
-Focus on cross-layer blind spots and adversarial dynamics (defer single-surface
-code, API, or IAM vulnerability audits to
-[`security-audit`](../security-audit/SKILL.md)):
+Focus on cross-layer blind spots and adversarial dynamics. Use
+[`security-audit`](../security-audit/SKILL.md) to review implementation and
+deployment controls and [`threat-modeling`](../threat-modeling/SKILL.md) to
+document the baseline boundaries.
+
 - **Cross-layer security chaining:** low-severity flaws chained across
   boundaries (e.g., SSRF → metadata → IAM pivot, cross-tenant cache poisoning,
   webhook replay, race/TOCTOU windows, CI-to-prod pivot).
