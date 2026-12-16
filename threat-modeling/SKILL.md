@@ -46,13 +46,21 @@ needed. Keep the model usable without a particular integration.
    technology names in the model. Keep source paths, exact code citations and
    internal identifiers out of the narrative unless requested. Point to
    sanitized architecture, policy or operational evidence for key claims.
+   Check the relevant repository revisions before reusing an existing
+   example. Model product variants together when they have the same
+   runtime, authority and isolation controls. Split them only where a
+   documented difference changes the boundary. A common dependency or
+   matching records alone cannot establish a supported sharing feature.
 2. **Map the architecture first.** Make the system diagram the first
    substantive section. Reuse and reconcile a supplied diagram. If it must
    stay elsewhere, link it first and draw any missing context alongside it.
    - Within scope, inventory actors, entry points, runtimes and their
      placement, identities, queues, data stores, shared resources, external
      dependencies, administrative and release systems. For infrastructure
-     and virtualization use the [infrastructure prompts](references/infrastructure.md).
+     and virtualization use the [infrastructure layout and prompts](references/infrastructure.md).
+     Draw parallel paths for separate owners and join them at the first
+     resource they actually share. Keep names, positions and role colors
+     consistent when zooming in on a boundary.
    - Trace all material paths end to end, including background work,
      delegation, reads, writes, retries, revocation, reuse and recovery where
      applicable. Label direction, protocol and what crosses each connection
@@ -82,6 +90,8 @@ needed. Keep the model usable without a particular integration.
      policy and enforcement point where known. Explain what the mechanism
      checks. Separate the ideal rule from current enforcement. State which
      component the control trusts and what enforces limits independently.
+     Keep scope, dated evidence, limitations and verification steps beside
+     each control. Avoid a separate evidence or scope appendix.
    - **If it fails** identifies the additional authority or harm, the
      affected resources and time window, what remains protected and under
      which assumptions. Distinguish access to a service from permission to
